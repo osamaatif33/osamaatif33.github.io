@@ -15,7 +15,7 @@ A single-page site. Plain HTML and CSS, no build step, no external fonts or scri
 
 ## Demo links
 
-Cards 01-03 point at live demos on Render's free plan: fitpower.onrender.com, nile-ember-restaurant.onrender.com and os-store-lhde.onrender.com. A sleeping free service takes 30 to 60 seconds to wake, which is what the note under the projects grid is for. The demo admin logins are in each repository's README.
+Cards 01-04 point at live demos on Render's free plan: fitpower.onrender.com, nile-ember-restaurant.onrender.com, os-store-lhde.onrender.com and pulsechat-1neh.onrender.com. A sleeping free service takes 30 to 60 seconds to wake, which is what the note under the projects grid is for. The demo admin logins are in each repository's README.
 
 ## Editing
 
