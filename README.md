@@ -11,11 +11,11 @@ A single-page site. Plain HTML and CSS, no build step, no external fonts or scri
 | `index.html` | The page. All text lives here. |
 | `styles.css` | All styles. |
 | `cv.pdf` | The file behind the "Download CV" button. |
-| `img/` | The four project screenshots used on the cards. |
+| `img/` | The five project screenshots used on the cards. |
 
 ## Demo links
 
-The four cards point at live demos on Render's free plan: fitpower.onrender.com, nile-ember-restaurant.onrender.com, os-store-lhde.onrender.com and pulsechat-1neh.onrender.com. A sleeping free service takes 30 to 60 seconds to wake, which is what the note under the projects grid is for. The demo admin logins are in each repository's README.
+The five cards point at live demos on Render's free plan: fitpower.onrender.com, nile-ember-restaurant.onrender.com, os-store-lhde.onrender.com, pulsechat-1neh.onrender.com and bidwave-k4od.onrender.com. A sleeping free service takes 30 to 60 seconds to wake, which is what the note under the projects grid is for. The demo admin logins are in each repository's README.
 
 ## Editing
 
