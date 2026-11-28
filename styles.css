@@ -454,3 +454,7 @@ footer {
 /* keep hero aligned with the rest of the page */
 .hero { padding-left: 22px; padding-right: 22px; }
 @media (min-width: 720px) { .hero { padding-left: 34px; padding-right: 34px; } }
+
+.card-shot { display: block; margin: -22px -22px 18px; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--accent-soft); }
+.card-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+@media (min-width: 720px) { .card-shot { margin: -26px -26px 20px; } }

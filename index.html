@@ -35,7 +35,7 @@
         <img class="portrait" src="photo.jpg" width="400" height="400" alt="Portrait of Osama Atif" decoding="async">
         <p class="eyebrow">Computer Science graduate · Egypt</p>
         <h1>Osama Atif</h1>
-        <p class="lede">I build full-stack web apps with React, Node.js, Express and MongoDB.</p>
+        <p class="lede">I build full-stack web apps with React, Node.js, Express and MongoDB, including real-time features.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">See projects</a>
           <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -61,7 +61,7 @@
       <p class="section-label">About</p>
       <h2>Computer science, then a lot of building.</h2>
       <p>I graduated in Computer Science from the Obour Higher Institute of Management, Computers and Information Systems, then trained as a MERN stack developer: MongoDB, Express, React and Node.js.</p>
-      <p>My recent work is full-stack. A gym platform with a plan generator and an admin panel, a restaurant app with ordering and table reservations, and an online store with coupons and stock-safe checkout. Before those, most of what I built was front-end: storefronts, dashboards and a few small browser games.</p>
+      <p>I build full-stack apps end to end. A gym platform with a plan generator and an admin panel, a restaurant app with ordering and table reservations, an online store with coupons and stock-safe checkout, and a real-time chat with WebSockets and WebRTC video calls.</p>
       <p>Outside development I work with IT systems and prompt engineering, and I pick up new tools quickly. I work in Arabic, English and German.</p>
     </div>
   </section>
@@ -81,8 +81,6 @@
             <li>HTML5</li>
             <li>CSS3</li>
             <li>React Router</li>
-            <li>Context API</li>
-            <li>Bootstrap</li>
             <li>Vite</li>
             <li>Responsive design</li>
           </ul>
@@ -95,6 +93,8 @@
             <li>MongoDB</li>
             <li>Mongoose</li>
             <li>REST APIs</li>
+            <li>WebSockets (Socket.IO)</li>
+            <li>WebRTC</li>
             <li>JWT</li>
           </ul>
         </div>
@@ -127,13 +127,14 @@
       <div class="projects-grid">
 
         <article class="card">
+          <a class="card-shot" href="https://fitpower.onrender.com" target="_blank" rel="noopener"><img src="img/fitpower.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the FitPower home page"></a>
           <div class="card-top">
             <span class="card-index">01</span>
             <h3>FitPower</h3>
           </div>
           <p>A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.</p>
           <ul class="tags">
-            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
+            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
           </ul>
           <div class="card-links">
             <a href="https://fitpower.onrender.com" target="_blank" rel="noopener">Live demo</a>
@@ -142,13 +143,14 @@
         </article>
 
         <article class="card">
+          <a class="card-shot" href="https://nile-ember-restaurant.onrender.com" target="_blank" rel="noopener"><img src="img/nile-ember.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the Nile and Ember restaurant home page"></a>
           <div class="card-top">
             <span class="card-index">02</span>
             <h3>Nile &amp; Ember Restaurant</h3>
           </div>
           <p>A restaurant app: menu with search and dietary filters, pickup or delivery checkout, table reservations with per-slot seat capacity, an order tracking page and an admin dashboard. Cart prices are recomputed on the server.</p>
           <ul class="tags">
-            <li>React</li><li>Express</li><li>MongoDB</li><li>JWT</li>
+            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
           </ul>
           <div class="card-links">
             <a href="https://nile-ember-restaurant.onrender.com" target="_blank" rel="noopener">Live demo</a>
@@ -157,13 +159,14 @@
         </article>
 
         <article class="card">
+          <a class="card-shot" href="https://os-store-lhde.onrender.com" target="_blank" rel="noopener"><img src="img/os-store.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the OS Store home page"></a>
           <div class="card-top">
             <span class="card-index">03</span>
             <h3>OS Store</h3>
           </div>
           <p>An online store with text search, filters and pagination kept in the URL, server-priced carts with coupons, and a checkout that decrements stock atomically and rolls back when a line sells out. Reviews, order history and an admin dashboard.</p>
           <ul class="tags">
-            <li>React</li><li>Express</li><li>MongoDB</li><li>JWT</li>
+            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
           </ul>
           <div class="card-links">
             <a href="https://os-store-lhde.onrender.com" target="_blank" rel="noopener">Live demo</a>
@@ -172,13 +175,14 @@
         </article>
 
         <article class="card">
+          <a class="card-shot" href="https://pulsechat-1neh.onrender.com" target="_blank" rel="noopener"><img src="img/pulsechat.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of PulseChat showing a live room with a typing indicator"></a>
           <div class="card-top">
             <span class="card-index">04</span>
             <h3>PulseChat</h3>
           </div>
-          <p>A real-time group chat over WebSockets: rooms, live messages, typing indicators, online status and unread badges, all updating without a refresh. JWT login for both the API and the socket, admin roles, and a small chat bot.</p>
+          <p>A real-time group chat over WebSockets: rooms, live messages, typing indicators, online status and unread badges, plus 1:1 peer-to-peer video calls over WebRTC. JWT login for both the API and the socket, admin roles, and a small chat bot.</p>
           <ul class="tags">
-            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Socket.IO</li><li>JWT</li>
+            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Socket.IO</li><li>WebSockets</li><li>WebRTC</li><li>JWT</li>
           </ul>
           <div class="card-links">
             <a href="https://pulsechat-1neh.onrender.com" target="_blank" rel="noopener">Live demo</a>
@@ -186,83 +190,8 @@
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index">05</span>
-            <h3>Nike Store</h3>
-          </div>
-          <p>A product page built around a slider that switches colourway, with live pricing, a cart drawer and a checkout form.</p>
-          <ul class="tags">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://osamaatif33.github.io/Nike-Store/" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/Nike-Store" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index">06</span>
-            <h3>React Shopping Cart</h3>
-          </div>
-          <p>A store app with routing across Home, Store and About, cart state held in React Context, and prices formatted as currency.</p>
-          <ul class="tags">
-            <li>React</li><li>React Router</li><li>Context API</li><li>Bootstrap</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://github.com/osamaatif33/add-To-Cart-React-js" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index">07</span>
-            <h3>Watch Store</h3>
-          </div>
-          <p>A responsive storefront with an off-canvas mobile menu, a product grid and sale badges.</p>
-          <ul class="tags">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://osamaatif33.github.io/Watch-Store/" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/Watch-Store" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index">08</span>
-            <h3>Social Feed Dashboard</h3>
-          </div>
-          <p>A social feed layout with stories, posts and a notification sidebar, built as a responsive grid.</p>
-          <ul class="tags">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://osamaatif33.github.io/social-media-app/" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/social-media-app" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index">09</span>
-            <h3>Finance Dashboard UI</h3>
-          </div>
-          <p>A multi-page interface for a finance dashboard: login, chat and FAQ screens around an overview of totals.</p>
-          <ul class="tags">
-            <li>HTML</li><li>CSS</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://osamaatif33.github.io/html-and-css-semi-project/" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/html-and-css-semi-project" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
       </div>
-      <p class="demo-note">The four full-stack demos run on free hosting. The first visit can take up to a minute to wake.</p>
-      <p class="more-link"><a href="https://github.com/osamaatif33?tab=repositories" target="_blank" rel="noopener">More repositories on GitHub</a></p>
+      <p class="demo-note">The four demos run on free hosting. The first visit can take up to a minute to wake.</p>
     </div>
   </section>
 
