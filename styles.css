@@ -450,3 +450,7 @@ footer {
   margin: 0 0 22px;
 }
 @media (min-width: 720px) { .portrait { width: 136px; height: 136px; margin-bottom: 26px; } }
+
+/* keep hero aligned with the rest of the page */
+.hero { padding-left: 22px; padding-right: 22px; }
+@media (min-width: 720px) { .hero { padding-left: 34px; padding-right: 34px; } }
