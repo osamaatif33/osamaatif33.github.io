@@ -438,3 +438,15 @@ footer {
   margin: 18px 0 0;
   max-width: 54ch;
 }
+
+/* ---------- portrait ---------- */
+.portrait {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  margin: 0 0 22px;
+}
+@media (min-width: 720px) { .portrait { width: 136px; height: 136px; margin-bottom: 26px; } }
