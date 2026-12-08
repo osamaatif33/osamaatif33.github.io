@@ -130,8 +130,8 @@
         "description": "A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.",
         "image": "img/fitpower.jpg",
         "imageAlt": "Screenshot of the FitPower home page",
-        "imageWidth": "900",
-        "imageHeight": "560",
+        "imageWidth": "1200",
+        "imageHeight": "749",
         "tags": [
           "React",
           "React Router",
