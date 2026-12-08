@@ -1,0 +1,409 @@
+{
+  "site": {
+    "lang": "en",
+    "title": "Osama Atif | Software Engineer",
+    "description": "Osama Atif, Computer Science graduate and MERN stack developer. Full-stack projects built with React, Node.js, Express and MongoDB.",
+    "ogTitle": "Osama Atif | Software Engineer",
+    "ogDescription": "Computer Science graduate and MERN stack developer. Full-stack projects built with React, Node.js, Express and MongoDB.",
+    "favicon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4e'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EOA%3C/text%3E%3C/svg%3E",
+    "markFirst": "Osama",
+    "markLast": "Atif",
+    "github": "https://github.com/osamaatif33",
+    "linkedin": "https://www.linkedin.com/in/osama-atif-6b4a85239",
+    "githubLabel": "GitHub",
+    "linkedinLabel": "LinkedIn"
+  },
+  "hero": {
+    "portrait": "photo.jpg",
+    "portraitAlt": "Portrait of Osama Atif",
+    "eyebrow": "Computer Science graduate · Egypt",
+    "name": "Osama Atif",
+    "lede": "I build full-stack web apps with React, Node.js, Express and MongoDB, including real-time features.",
+    "buttons": [
+      {
+        "label": "See projects",
+        "href": "#projects",
+        "primary": true,
+        "external": false
+      },
+      {
+        "label": "Download CV",
+        "href": "cv.pdf",
+        "primary": false,
+        "external": true
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/osamaatif33",
+        "primary": false,
+        "external": true
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/osama-atif-6b4a85239",
+        "primary": false,
+        "external": true
+      }
+    ]
+  },
+  "facts": [
+    {
+      "label": "Education",
+      "value": "B.Sc. Computer Science, 2021 - 2025\nObour Higher Institute of Management, Computers and Information Systems"
+    },
+    {
+      "label": "Focus",
+      "value": "React, Node.js, Express, MongoDB"
+    },
+    {
+      "label": "Languages",
+      "value": "Arabic, English, German"
+    },
+    {
+      "label": "GitHub",
+      "value": "@osamaatif33"
+    }
+  ],
+  "about": {
+    "label": "About",
+    "heading": "Computer science, then a lot of building.",
+    "paragraphs": [
+      "I graduated in Computer Science from the Obour Higher Institute of Management, Computers and Information Systems, then trained as a MERN stack developer: MongoDB, Express, React and Node.js.",
+      "I build full-stack apps end to end. A gym platform with a plan generator and an admin panel, a restaurant app with ordering and table reservations, an online store with coupons and stock-safe checkout, a real-time chat with WebSockets and WebRTC video calls, a live auction with instant bids, a collaborative code editor, and a PDF question-answering assistant.",
+      "Outside development I work with IT systems and prompt engineering, and I pick up new tools quickly. I work in Arabic, English and German."
+    ]
+  },
+  "skills": {
+    "label": "Skills",
+    "heading": "What I work with",
+    "groups": [
+      {
+        "title": "Frontend",
+        "items": [
+          "React",
+          "JavaScript (ES6+)",
+          "HTML5",
+          "CSS3",
+          "React Router",
+          "Vite",
+          "Responsive design"
+        ]
+      },
+      {
+        "title": "Backend & data",
+        "items": [
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Mongoose",
+          "REST APIs",
+          "WebSockets (Socket.IO)",
+          "WebRTC",
+          "JWT"
+        ]
+      },
+      {
+        "title": "Tools",
+        "items": [
+          "Git",
+          "GitHub",
+          "npm",
+          "VS Code"
+        ]
+      },
+      {
+        "title": "Also",
+        "items": [
+          "IT support",
+          "Prompt engineering"
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "label": "Projects",
+    "heading": "Selected work",
+    "note": "The thirteen demos run on free hosting. The first visit can take up to a minute to wake.",
+    "items": [
+      {
+        "title": "FitPower",
+        "description": "A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.",
+        "image": "img/fitpower.jpg",
+        "imageAlt": "Screenshot of the FitPower home page",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "React Router",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://fitpower.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/fitpower"
+      },
+      {
+        "title": "Nile & Ember Restaurant",
+        "description": "A restaurant app: menu with search and dietary filters, pickup or delivery checkout, table reservations with per-slot seat capacity, an order tracking page and an admin dashboard. Cart prices are recomputed on the server.",
+        "image": "img/nile-ember.jpg",
+        "imageAlt": "Screenshot of the Nile and Ember restaurant home page",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "React Router",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://nile-ember-restaurant.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/nile-ember-restaurant"
+      },
+      {
+        "title": "OS Store",
+        "description": "An online store with text search, filters and pagination kept in the URL, server-priced carts with coupons, and a checkout that decrements stock atomically and rolls back when a line sells out. Reviews, order history and an admin dashboard.",
+        "image": "img/os-store.jpg",
+        "imageAlt": "Screenshot of the OS Store home page",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "React Router",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://os-store-lhde.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/os-store"
+      },
+      {
+        "title": "PulseChat",
+        "description": "A real-time group chat over WebSockets: rooms, live messages, typing indicators, online status and unread badges, plus 1:1 peer-to-peer video calls over WebRTC. JWT login for both the API and the socket, admin roles, and a small chat bot.",
+        "image": "img/pulsechat.jpg",
+        "imageAlt": "Screenshot of PulseChat showing a live room with a typing indicator",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Socket.IO",
+          "WebSockets",
+          "WebRTC",
+          "JWT"
+        ],
+        "liveUrl": "https://pulsechat-1neh.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/pulsechat"
+      },
+      {
+        "title": "BidWave",
+        "description": "A live auction over WebSockets: countdowns, prices and the leading bidder update instantly for everyone. Simultaneous bids are settled by one atomic database update, a last-second bid extends the clock, and an admin dashboard runs the auctions.",
+        "image": "img/bidwave.jpg",
+        "imageAlt": "Screenshot of the BidWave live auction board with countdowns and current bids",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Socket.IO",
+          "WebSockets",
+          "JWT"
+        ],
+        "liveUrl": "https://bidwave-k4od.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/bidwave"
+      },
+      {
+        "title": "CodeSync",
+        "description": "A live collaborative code editor. Several people edit the same file at once with live cursors, and edits merge without conflicts using a Yjs CRDT over WebSockets. JavaScript and Python run in the browser and everyone sees the output.",
+        "image": "img/codesync.jpg",
+        "imageAlt": "Screenshot of CodeSync, a live collaborative code editor with shared output and chat",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Node.js",
+          "WebSockets",
+          "Yjs (CRDT)",
+          "CodeMirror",
+          "WebAssembly"
+        ],
+        "liveUrl": "https://codesync-995n.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/codesync"
+      },
+      {
+        "title": "DocuMind",
+        "description": "Ask a PDF questions and get answers with page citations. In-browser embeddings find passages by meaning, blended with BM25 keyword search, and clicking a citation opens the page with the source text highlighted. Optional LLM mode.",
+        "image": "img/documind.jpg",
+        "imageAlt": "Screenshot of DocuMind answering questions about a PDF with page citations and a highlighted source",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "pdf.js",
+          "Transformers.js",
+          "BM25",
+          "Node.js",
+          "RAG"
+        ],
+        "liveUrl": "https://documind-6tge.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/documind"
+      },
+      {
+        "title": "LiveWave",
+        "description": "A TikTok-style live streaming app. A host goes live from the camera or a bundled demo clip, viewers join with a six-character room code, and video runs peer to peer over WebRTC while chat, animated gifts and the gift leaderboard go through Socket.IO. The stream ends with a summary of peak viewers, gifts and messages.",
+        "image": "img/livewave.jpg",
+        "imageAlt": "Screenshot of the LiveWave home feed with live streams, viewer counts and the Go live button",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "Node.js",
+          "Express",
+          "Socket.IO",
+          "WebRTC",
+          "Vanilla JS"
+        ],
+        "liveUrl": "https://livewave-demo.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/livewave-demo"
+      },
+      {
+        "title": "TeamFlow",
+        "description": "A project and task manager: JWT login, project workspaces with members, a drag-and-drop kanban board, comments, an activity feed, filters and a dashboard of open, due and overdue tasks. The hosted demo runs on an in-memory database, so data resets when the server restarts.",
+        "image": "img/teamflow.jpg",
+        "imageAlt": "Screenshot of the TeamFlow dashboard with task counts, project progress and recent activity",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://teamflow-rn81.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/teamflow"
+      },
+      {
+        "title": "NurseLink",
+        "description": "A home nursing marketplace for Cairo. Patients book vetted nurses for home visits and track each visit live, nurses are matched by zone and rating, and an admin approves nurses and settles the 20% commission. Three roles, with role-based access checked on every endpoint.",
+        "image": "img/nurselink.jpg",
+        "imageAlt": "Screenshot of the NurseLink home page with services and the nurse catalogue",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Socket.IO",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://nurselink-lr57.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/nurselink"
+      },
+      {
+        "title": "SalesQA",
+        "description": "An automation that scores sales conversations against six criteria out of 100, flags weak chats and sends a weekly quality report, with a live dashboard for conversations, staff ranking and reports. Four n8n workflows plus a rule-based Arabic evaluation engine, so it runs without any AI key.",
+        "image": "img/salesqa.jpg",
+        "imageAlt": "Screenshot of the SalesQA dashboard listing scored sales conversations",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "n8n",
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB"
+        ],
+        "liveUrl": "https://salesqa.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/salesqa"
+      },
+      {
+        "title": "مزرعتي (My Farm)",
+        "description": "An Arabic RTL app for tracking a poultry farm's money: expenses by category, sales, a dashboard with the month's profit and a six-month comparison, and reports for any period exported to Excel and PDF.",
+        "image": "img/poultry-farm.jpg",
+        "imageAlt": "Screenshot of the مزرعتي dashboard with income, expenses and the six-month comparison chart",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Recharts",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://poultry-farm-xbip.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/poultry-farm"
+      },
+      {
+        "title": "شحنة (Game Top-Up Store)",
+        "description": "A bilingual Arabic/English store for topping up games and apps: a catalogue with per-package prices, player-account validation at checkout, order tracking with automatic refunds when a top-up fails, and an admin dashboard for revenue, orders and products. Top-ups run through a mock provider that swaps for a real one in a single file.",
+        "image": "img/game-topup.jpg",
+        "imageAlt": "Screenshot of the شحنة store home page with game and app top-up cards",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://game-topup-store.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/game-topup-store"
+      }
+    ]
+  },
+  "languages": {
+    "label": "Languages",
+    "heading": "Comfortable in three languages.",
+    "items": [
+      {
+        "name": "Arabic",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": ""
+      },
+      {
+        "name": "German",
+        "level": ""
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "heading": "Get in touch",
+    "links": [
+      {
+        "href": "mailto:osamaatif742@gmail.com",
+        "label": "Email",
+        "value": "osamaatif742@gmail.com"
+      },
+      {
+        "href": "https://www.linkedin.com/in/osama-atif-6b4a85239",
+        "label": "LinkedIn",
+        "value": "in/osama-atif-6b4a85239"
+      },
+      {
+        "href": "https://github.com/osamaatif33",
+        "label": "GitHub",
+        "value": "@osamaatif33"
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 Osama Atif",
+    "note": "Built with plain HTML and CSS."
+  }
+}

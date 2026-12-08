@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio admin</title>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://osamaatif33.github.io; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://osamaatif33.github.io; font-src 'self' https:; frame-src 'self' data: blob:; script-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4e'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EOA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="bar">
+  <h1>Portfolio admin</h1>
+  <span class="who" id="who"></span>
+  <span class="grow"></span>
+  <span class="chip quiet" id="status">Not signed in</span>
+  <button class="ghost tiny" id="preview-toggle" type="button" hidden>Preview</button>
+  <button class="ghost tiny" id="signout" type="button" hidden>Sign out</button>
+  <button class="primary" id="save" type="button" hidden>Save</button>
+</header>
+
+<main>
+
+  <!-- sign in -->
+  <section id="gate" class="wrap-narrow" hidden>
+    <div class="gate-card">
+      <h2>Sign in</h2>
+      <p>This page edits <a href="https://osamaatif33.github.io/" target="_blank" rel="noopener">osamaatif33.github.io</a>. It needs a GitHub token so it can save changes to the site's repository. The token stays in this browser only. It is never stored in the page or on the site.</p>
+
+      <p><strong>First time only</strong> (about two minutes):</p>
+      <ol>
+        <li>Open <a id="token-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Token name: <code>Portfolio admin</code>. Expiration: one year (or whatever you prefer).</li>
+        <li>Repository access: <code>Only select repositories</code> &rarr; <code>osamaatif33.github.io</code>.</li>
+        <li>Permissions &rarr; Repository permissions &rarr; <code>Contents: Read and write</code>. Nothing else is needed.</li>
+        <li>Generate the token, copy it, paste it below.</li>
+      </ol>
+
+      <label class="f">
+        <span class="f-label">GitHub token</span>
+        <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <span class="f-hint">Starts with <code>github_pat_</code>. It is kept on this device so you only paste it once.</span>
+      </label>
+
+      <label class="f">
+        <span class="f-label" style="text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--ink-soft)">
+          <input type="checkbox" id="remember" checked> Remember on this device
+        </span>
+      </label>
+
+      <div class="add-row">
+        <button class="primary" id="signin" type="button">Sign in</button>
+      </div>
+      <p class="howto" id="gate-msg"></p>
+    </div>
+  </section>
+
+  <!-- editor -->
+  <section id="app" hidden>
+    <div>
+      <div id="editor"></div>
+      <div class="saved-row">
+        <span id="saved-note"></span>
+      </div>
+      <details class="sec" id="howto">
+        <summary><span>How this works</span></summary>
+        <div class="sec-body howto">
+          <p>Everything on the public page comes from one data file, <span class="kbd">content.json</span>. When you press Save, this page rebuilds <span class="kbd">index.html</span> from that data and commits both files to the repository in one commit. GitHub Pages then publishes the new page, usually in under a minute.</p>
+          <p>The design, layout and CSS are fixed. Only the text, the images, the links and the list of projects change.</p>
+          <p>Do not edit <span class="kbd">index.html</span> by hand: the next save here rebuilds it.</p>
+          <p>Images you upload are resized to at most 1600 px wide and saved under <span class="kbd">img/uploads/</span>.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="preview-pane" id="preview-pane">
+      <div class="preview-head">
+        <span>Preview</span>
+        <span class="grow"></span>
+        <button class="ghost tiny" id="preview-open" type="button">Open in a tab</button>
+      </div>
+      <iframe class="preview-frame" id="preview" title="Preview" sandbox></iframe>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../render.js"></script>
+<script src="git.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
