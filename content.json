@@ -127,8 +127,8 @@
     "items": [
       {
         "title": "FitPower",
-        "description": "A gym platform for an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.",
-        "image": "img/uploads/fitpower-mxelqwr3.jpg",
+        "description": "A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.",
+        "image": "img/fitpower.jpg",
         "imageAlt": "Screenshot of the FitPower home page",
         "imageWidth": "900",
         "imageHeight": "560",
@@ -406,5 +406,5 @@
     "copyright": "© 2026 Osama Atif",
     "note": "Built with plain HTML and CSS."
   },
-  "updatedAt": "2026-12-08T11:14:42.659Z"
+  "updatedAt": "2026-12-08T11:18:37.335Z"
 }
