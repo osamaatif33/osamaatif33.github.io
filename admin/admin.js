@@ -767,7 +767,11 @@
     state.pendingImages.forEach(function (im) {
       html = html.split(im.path).join(im.dataUrl);
     });
-    return html.replace('<head>', '<head>\n<base href="' + SITE + '">');
+    /* point relative assets at the live site so the preview looks like the real page,
+       without needing a <base> tag (which the page CSP limits to this origin) */
+    return html.replace(/(src|href)="(?!https?:|mailto:|data:|#|\/)([^"]*)"/g, function (m, a, u) {
+      return a + '="' + SITE + u + '"';
+    });
   }
 
   function refreshPreview() {
