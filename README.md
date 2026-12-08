@@ -2,26 +2,35 @@
 
 **Live:** https://osamaatif33.github.io/
 
-A single-page site. Plain HTML and CSS, no build step, no external fonts or scripts, about 18 KB in total.
+A single-page site. Plain HTML and CSS, no external fonts or scripts. Every piece of text and every project card lives in `content.json`, and `index.html` is generated from it by `render.js`, so edit the content, not the HTML.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page. All text lives here. |
+| `content.json` | All the text on the page and all thirteen project cards. The file to edit. |
+| `index.html` | The page, generated from `content.json` by `render.js`. Do not edit it by hand. |
+| `render.js` | Turns `content.json` into `index.html`. Shared by the admin dashboard and `node`. |
+| `admin/` | The admin dashboard, live at https://osamaatif33.github.io/admin/. |
 | `styles.css` | All styles. |
 | `cv.pdf` | The file behind the "Download CV" button. |
-| `img/` | The seven project screenshots used on the cards. |
+| `img/` | The thirteen project screenshots used on the cards. |
 
 ## Demo links
 
-The seven cards point at live demos on Render's free plan: fitpower.onrender.com, nile-ember-restaurant.onrender.com, os-store-lhde.onrender.com, pulsechat-1neh.onrender.com bidwave-k4od.onrender.com, codesync-995n.onrender.com and documind-6tge.onrender.com. A sleeping free service takes 30 to 60 seconds to wake, which is what the note under the projects grid is for. The demo admin logins are in each repository's README.
+The thirteen cards point at live demos on Render's free plan. A sleeping free service takes 30 to 60 seconds to wake, which is what the note under the projects grid is for. The demo admin logins are in each repository's README.
 
 ## Editing
 
-Open `index.html` in any text editor. Sections are marked with comments in the order they appear on the page.
+Use the admin dashboard: https://osamaatif33.github.io/admin/. It signs in with a GitHub token that has Contents read and write on this repository, edits `content.json`, regenerates `index.html` and commits both in one commit.
 
-**Adding a project.** Each project is one `<article class="card">` block inside `<div class="projects-grid">`. Copy a block, change the number in `<span class="card-index">`, then the title, the description, the tags and the links. Keep the numbers in order (01, 02, 03 ...).
+Editing `content.json` by hand works too, then regenerate the page:
+
+```
+node -e "require('fs').writeFileSync('index.html', require('./render.js')(JSON.parse(require('fs').readFileSync('content.json','utf8'))))"
+```
+
+**Adding a project.** Add one object to `projects.items` in `content.json`: title, description, image, alt, live link, code link and tags. The card numbers renumber themselves.
 
 **Changing the accent colour.** `--accent` at the top of `styles.css`. The site follows the visitor's light or dark setting on its own.
 
