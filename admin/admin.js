@@ -836,7 +836,7 @@
       var note = $('#saved-note');
       note.textContent = '';
       var a = el('a', null, 'View the commit');
-      a.href = 'https://github.com/' + OWNER + '/' + REPO + '/commit/' + commit.sha;
+      a.href = commit.commitUrl || ('https://github.com/' + OWNER + '/' + REPO + '/commit/' + commit.commitSha);
       a.target = '_blank';
       a.rel = 'noopener';
       note.appendChild(a);
