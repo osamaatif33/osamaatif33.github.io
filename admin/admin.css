@@ -335,3 +335,14 @@ body.preview-open .preview-frame { height: 70vh; }
   border-radius: 5px;
 }
 [hidden] { display: none !important; }
+
+.drift {
+  background: var(--bad-soft);
+  border: 1px solid var(--bad);
+  color: var(--bad);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
