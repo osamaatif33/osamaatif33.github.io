@@ -11,6 +11,7 @@
   var API = 'https://api.github.com';
   var SITE = 'https://osamaatif33.github.io/';
   var LS_TOKEN = 'oa_admin_token';
+  var LS_REMEMBER = 'oa_admin_token_remembered';
   var TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new' +
     '?name=Portfolio%20admin' +
     '&description=Edits%20the%20portfolio%20site%20from%20the%20admin%20dashboard' +
@@ -108,8 +109,17 @@
         throw new Error('That token belongs to @' + login + '. This dashboard only accepts a token from @' + OWNER + '.');
       }
       state.login = login;
-      if (remember) localStorage.setItem(LS_TOKEN, token);
-      else localStorage.removeItem(LS_TOKEN);
+      try {
+        if (remember) {
+          localStorage.setItem(LS_TOKEN, token);
+          localStorage.setItem(LS_REMEMBER, 'true');
+        } else {
+          localStorage.removeItem(LS_TOKEN);
+          localStorage.removeItem(LS_REMEMBER);
+        }
+      } catch (storageError) {
+        // Persistence is optional. Keep the token in memory for this session.
+      }
       return loadContent();
     }).then(function () {
       $('#gate').hidden = true;
@@ -171,7 +181,10 @@
     state.token = '';
     state.login = '';
     state.content = null;
-    localStorage.removeItem(LS_TOKEN);
+    try {
+      localStorage.removeItem(LS_TOKEN);
+      localStorage.removeItem(LS_REMEMBER);
+    } catch (storageError) {}
     $('#app').hidden = true;
     $('#signout').hidden = true;
     $('#save').hidden = true;
@@ -916,19 +929,29 @@
       }
     });
 
-    var saved = localStorage.getItem(LS_TOKEN);
-    if (saved) {
-      setStatus('Signing in…');
-      signIn(saved, true).catch(function (e) {
-        $('#gate-msg').textContent = 'The saved token no longer works. Paste a new one. (' + (e.message || e) + ')';
-        setStatus('Not signed in', 'quiet');
-        $('#gate').hidden = false;
-        $('#app').hidden = true;
-      });
-    } else {
-      $('#gate').hidden = false;
-      setStatus('Not signed in', 'quiet');
+    // Only tokens saved alongside the explicit opt-in marker survive a reload.
+    try {
+      var rememberToken = localStorage.getItem(LS_REMEMBER) === 'true';
+      var saved = rememberToken ? localStorage.getItem(LS_TOKEN) : null;
+      if (!rememberToken) {
+        localStorage.removeItem(LS_TOKEN);
+        localStorage.removeItem(LS_REMEMBER);
+      }
+      if (saved) {
+        setStatus('Signing in…');
+        signIn(saved, true).catch(function (e) {
+          $('#gate-msg').textContent = 'The saved token no longer works. Paste a new one. (' + (e.message || e) + ')';
+          setStatus('Not signed in', 'quiet');
+          $('#gate').hidden = false;
+          $('#app').hidden = true;
+        });
+        return;
+      }
+    } catch (storageError) {
+      // Storage may be unavailable. Sign-in still works for this session.
     }
+    $('#gate').hidden = false;
+    setStatus('Not signed in', 'quiet');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
