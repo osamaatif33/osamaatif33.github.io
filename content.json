@@ -328,7 +328,7 @@
       {
         "title": "AgriCore — Farm Management System",
         "description": "An Arabic RTL farm management system with separate logins and permissions for the farm owner and his agricultural engineers. Each farm has its own page: pesticides with dose and safety period, warehouse stock with low-stock alerts, purchases with invoice lines, payroll with attendance and advances, paid and unpaid invoices, photos and field visits. Reports run per section, per farm and across all farms and export to PDF, and every change lands in a read-only activity log.",
-        "image": "img/feky-farm.jpg",
+        "image": "img/agricore.jpg",
         "imageAlt": "Screenshot of the AgriCore owner dashboard with farm totals, revenue and expenses",
         "imageWidth": "1200",
         "imageHeight": "749",
