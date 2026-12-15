@@ -1,13 +1,13 @@
 {
   "site": {
     "lang": "en",
-    "title": "Osama Atif | Software Engineer",
-    "description": "Osama Atif, Computer Science graduate and MERN stack developer. Full-stack projects built with React, Node.js, Express and MongoDB.",
-    "ogTitle": "Osama Atif | Software Engineer",
+    "title": "Osama Atef | Software Engineer",
+    "description": "Osama Atef, Computer Science graduate and MERN stack developer. Full-stack projects built with React, Node.js, Express and MongoDB.",
+    "ogTitle": "Osama Atef | Software Engineer",
     "ogDescription": "Computer Science graduate and MERN stack developer. Full-stack projects built with React, Node.js, Express and MongoDB.",
     "favicon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4e'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EOA%3C/text%3E%3C/svg%3E",
     "markFirst": "Osama",
-    "markLast": "Atif",
+    "markLast": "Atef",
     "github": "https://github.com/osamaatif33",
     "linkedin": "https://www.linkedin.com/in/osama-atif-6b4a85239",
     "githubLabel": "GitHub",
@@ -15,9 +15,9 @@
   },
   "hero": {
     "portrait": "photo.jpg",
-    "portraitAlt": "Portrait of Osama Atif",
+    "portraitAlt": "Portrait of Osama Atef",
     "eyebrow": "Computer Science graduate · Egypt",
-    "name": "Osama Atif",
+    "name": "Osama Atef",
     "lede": "I build full-stack web apps with React, Node.js, Express and MongoDB, including real-time features.",
     "buttons": [
       {
@@ -403,7 +403,7 @@
     ]
   },
   "footer": {
-    "copyright": "© 2026 Osama Atif",
+    "copyright": "© 2026 Osama Atef",
     "note": "Built with plain HTML and CSS."
   },
   "updatedAt": "2026-12-15T03:33:56.333Z"

@@ -1,4 +1,4 @@
-# Osama Atif, portfolio site
+# Osama Atef, portfolio site
 
 **Live:** https://osamaatif33.github.io/
 
