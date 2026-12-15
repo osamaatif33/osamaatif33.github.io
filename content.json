@@ -326,10 +326,10 @@
         "codeUrl": "https://github.com/osamaatif33/salesqa"
       },
       {
-        "title": "فيكي أجري تك (Feky AgriTech Farm Management)",
+        "title": "AgriCore — Farm Management System",
         "description": "An Arabic RTL farm management system with separate logins and permissions for the farm owner and his agricultural engineers. Each farm has its own page: pesticides with dose and safety period, warehouse stock with low-stock alerts, purchases with invoice lines, payroll with attendance and advances, paid and unpaid invoices, photos and field visits. Reports run per section, per farm and across all farms and export to PDF, and every change lands in a read-only activity log.",
         "image": "img/feky-farm.jpg",
-        "imageAlt": "Screenshot of the Feky AgriTech owner dashboard with farm totals, revenue and expenses",
+        "imageAlt": "Screenshot of the AgriCore owner dashboard with farm totals, revenue and expenses",
         "imageWidth": "1200",
         "imageHeight": "749",
         "tags": [
@@ -406,5 +406,5 @@
     "copyright": "© 2026 Osama Atif",
     "note": "Built with plain HTML and CSS."
   },
-  "updatedAt": "2026-12-15T03:30:27.815Z"
+  "updatedAt": "2026-12-15T03:33:56.333Z"
 }
