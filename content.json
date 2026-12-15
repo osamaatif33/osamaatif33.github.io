@@ -326,22 +326,22 @@
         "codeUrl": "https://github.com/osamaatif33/salesqa"
       },
       {
-        "title": "مزرعتي (My Farm)",
-        "description": "An Arabic RTL app for tracking a poultry farm's money: expenses by category, sales, a dashboard with the month's profit and a six-month comparison, and reports for any period exported to Excel and PDF.",
-        "image": "img/poultry-farm.jpg",
-        "imageAlt": "Screenshot of the مزرعتي dashboard with income, expenses and the six-month comparison chart",
+        "title": "فيكي أجري تك (Feky AgriTech Farm Management)",
+        "description": "An Arabic RTL farm management system with separate logins and permissions for the farm owner and his agricultural engineers. Each farm has its own page: pesticides with dose and safety period, warehouse stock with low-stock alerts, purchases with invoice lines, payroll with attendance and advances, paid and unpaid invoices, photos and field visits. Reports run per section, per farm and across all farms and export to PDF, and every change lands in a read-only activity log.",
+        "image": "img/feky-farm.jpg",
+        "imageAlt": "Screenshot of the Feky AgriTech owner dashboard with farm totals, revenue and expenses",
         "imageWidth": "1200",
         "imageHeight": "749",
         "tags": [
           "React",
-          "Recharts",
           "Node.js",
           "Express",
           "MongoDB",
-          "JWT"
+          "JWT",
+          "jsPDF"
         ],
-        "liveUrl": "https://poultry-farm-xbip.onrender.com",
-        "codeUrl": "https://github.com/osamaatif33/poultry-farm"
+        "liveUrl": "https://feky-farm.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/feky-farm"
       },
       {
         "title": "شحنة (Game Top-Up Store)",
@@ -406,5 +406,5 @@
     "copyright": "© 2026 Osama Atif",
     "note": "Built with plain HTML and CSS."
   },
-  "updatedAt": "2026-12-08T11:18:37.335Z"
+  "updatedAt": "2026-12-15T03:30:27.815Z"
 }
