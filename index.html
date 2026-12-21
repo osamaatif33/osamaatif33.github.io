@@ -61,7 +61,7 @@
       <p class="section-label">About</p>
       <h2>Computer science, then a lot of building.</h2>
       <p>I graduated in Computer Science from the Obour Higher Institute of Management, Computers and Information Systems, then trained as a MERN stack developer: MongoDB, Express, React and Node.js.</p>
-      <p>I build full-stack apps end to end. That ranges from a gym platform with a plan generator and admin panel, a restaurant app and an online store with stock-safe checkout, to real-time work like a live chat with WebRTC video calls, a live auction and a TikTok-style streaming app. I have also built a collaborative code editor, a PDF question-answering assistant, a team task board, a home nursing marketplace, an automation that scores sales chats, and two Arabic-first apps, one for a poultry farm's money and one for game top-ups.</p>
+      <p>I build full-stack apps end to end. That ranges from a gym platform with a plan generator and admin panel, a restaurant app and an online store with stock-safe checkout, to real-time work like a live chat with WebRTC video calls, a live auction and a TikTok-style streaming app. I have also built a collaborative code editor, a PDF question-answering assistant, a team task board, a home nursing marketplace, an automation that scores sales chats, and two Arabic-first apps, one for a poultry farm's money and one for game top-ups. Most recently a payment integration demo: Stripe Checkout, signed webhooks, refunds and an order state machine.</p>
       <p>Outside development I work with IT systems and prompt engineering, and I pick up new tools quickly. I work in Arabic and English.</p>
     </div>
   </section>
@@ -127,9 +127,25 @@
       <div class="projects-grid">
 
         <article class="card">
-          <a class="card-shot" href="https://fitpower.onrender.com" target="_blank" rel="noopener"><img src="img/fitpower.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the FitPower home page"></a>
+          <a class="card-shot" href="https://payflow-8785.onrender.com" target="_blank" rel="noopener"><img src="img/payflow.jpg" width="1200" height="750" loading="lazy" alt="Screenshot of the PayFlow demo shop"></a>
           <div class="card-top">
             <span class="card-index">01</span>
+            <h3>PayFlow — payment gateway integration</h3>
+          </div>
+          <p>A storefront wired to a payment gateway end to end: hosted checkout, webhooks verified by signature, an order state machine that tolerates duplicate and out-of-order events, refunds, and a reconciliation path for when the browser comes back before the webhook. Runs on Stripe Checkout with test keys, or on a built-in sandbox gateway that accepts the Stripe test cards, so the live demo works for any visitor with no account.</p>
+          <ul class="tags">
+            <li>Node.js</li><li>Express</li><li>MongoDB</li><li>Stripe Checkout</li><li>Webhooks</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://payflow-8785.onrender.com" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/osamaatif33/payflow" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-shot" href="https://fitpower.onrender.com" target="_blank" rel="noopener"><img src="img/fitpower.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the FitPower home page"></a>
+          <div class="card-top">
+            <span class="card-index">02</span>
             <h3>FitPower</h3>
           </div>
           <p>A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.</p>
@@ -145,7 +161,7 @@
         <article class="card">
           <a class="card-shot" href="https://nile-ember-restaurant.onrender.com" target="_blank" rel="noopener"><img src="img/nile-ember.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the Nile and Ember restaurant home page"></a>
           <div class="card-top">
-            <span class="card-index">02</span>
+            <span class="card-index">03</span>
             <h3>Nile &amp; Ember Restaurant</h3>
           </div>
           <p>A restaurant app: menu with search and dietary filters, pickup or delivery checkout, table reservations with per-slot seat capacity, an order tracking page and an admin dashboard. Cart prices are recomputed on the server.</p>
@@ -161,7 +177,7 @@
         <article class="card">
           <a class="card-shot" href="https://os-store-lhde.onrender.com" target="_blank" rel="noopener"><img src="img/os-store.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the OS Store home page"></a>
           <div class="card-top">
-            <span class="card-index">03</span>
+            <span class="card-index">04</span>
             <h3>OS Store</h3>
           </div>
           <p>An online store with text search, filters and pagination kept in the URL, server-priced carts with coupons, and a checkout that decrements stock atomically and rolls back when a line sells out. Reviews, order history and an admin dashboard.</p>
@@ -177,7 +193,7 @@
         <article class="card">
           <a class="card-shot" href="https://pulsechat-1neh.onrender.com" target="_blank" rel="noopener"><img src="img/pulsechat.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of PulseChat showing a live room with a typing indicator"></a>
           <div class="card-top">
-            <span class="card-index">04</span>
+            <span class="card-index">05</span>
             <h3>PulseChat</h3>
           </div>
           <p>A real-time group chat over WebSockets: rooms, live messages, typing indicators, online status and unread badges, plus 1:1 peer-to-peer video calls over WebRTC. JWT login for both the API and the socket, admin roles, and a small chat bot.</p>
@@ -193,7 +209,7 @@
         <article class="card">
           <a class="card-shot" href="https://bidwave-k4od.onrender.com" target="_blank" rel="noopener"><img src="img/bidwave.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the BidWave live auction board with countdowns and current bids"></a>
           <div class="card-top">
-            <span class="card-index">05</span>
+            <span class="card-index">06</span>
             <h3>BidWave</h3>
           </div>
           <p>A live auction over WebSockets: countdowns, prices and the leading bidder update instantly for everyone. Simultaneous bids are settled by one atomic database update, a last-second bid extends the clock, and an admin dashboard runs the auctions.</p>
@@ -209,7 +225,7 @@
         <article class="card">
           <a class="card-shot" href="https://codesync-995n.onrender.com" target="_blank" rel="noopener"><img src="img/codesync.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of CodeSync, a live collaborative code editor with shared output and chat"></a>
           <div class="card-top">
-            <span class="card-index">06</span>
+            <span class="card-index">07</span>
             <h3>CodeSync</h3>
           </div>
           <p>A live collaborative code editor. Several people edit the same file at once with live cursors, and edits merge without conflicts using a Yjs CRDT over WebSockets. JavaScript and Python run in the browser and everyone sees the output.</p>
@@ -225,7 +241,7 @@
         <article class="card">
           <a class="card-shot" href="https://documind-6tge.onrender.com" target="_blank" rel="noopener"><img src="img/documind.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of DocuMind answering questions about a PDF with page citations and a highlighted source"></a>
           <div class="card-top">
-            <span class="card-index">07</span>
+            <span class="card-index">08</span>
             <h3>DocuMind</h3>
           </div>
           <p>Ask a PDF questions and get answers with page citations. In-browser embeddings find passages by meaning, blended with BM25 keyword search, and clicking a citation opens the page with the source text highlighted. Optional LLM mode.</p>
@@ -241,7 +257,7 @@
         <article class="card">
           <a class="card-shot" href="https://livewave-demo.onrender.com" target="_blank" rel="noopener"><img src="img/livewave.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the LiveWave home feed with live streams, viewer counts and the Go live button"></a>
           <div class="card-top">
-            <span class="card-index">08</span>
+            <span class="card-index">09</span>
             <h3>LiveWave</h3>
           </div>
           <p>A TikTok-style live streaming app. A host goes live from the camera or a bundled demo clip, viewers join with a six-character room code, and video runs peer to peer over WebRTC while chat, animated gifts and the gift leaderboard go through Socket.IO. The stream ends with a summary of peak viewers, gifts and messages.</p>
@@ -257,7 +273,7 @@
         <article class="card">
           <a class="card-shot" href="https://teamflow-rn81.onrender.com" target="_blank" rel="noopener"><img src="img/teamflow.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the TeamFlow dashboard with task counts, project progress and recent activity"></a>
           <div class="card-top">
-            <span class="card-index">09</span>
+            <span class="card-index">10</span>
             <h3>TeamFlow</h3>
           </div>
           <p>A project and task manager: JWT login, project workspaces with members, a drag-and-drop kanban board, comments, an activity feed, filters and a dashboard of open, due and overdue tasks. The hosted demo runs on an in-memory database, so data resets when the server restarts.</p>
@@ -273,7 +289,7 @@
         <article class="card">
           <a class="card-shot" href="https://nurselink-lr57.onrender.com" target="_blank" rel="noopener"><img src="img/nurselink.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the NurseLink home page with services and the nurse catalogue"></a>
           <div class="card-top">
-            <span class="card-index">10</span>
+            <span class="card-index">11</span>
             <h3>NurseLink</h3>
           </div>
           <p>A home nursing marketplace for Cairo. Patients book vetted nurses for home visits and track each visit live, nurses are matched by zone and rating, and an admin approves nurses and settles the 20% commission. Three roles, with role-based access checked on every endpoint.</p>
@@ -289,7 +305,7 @@
         <article class="card">
           <a class="card-shot" href="https://salesqa.onrender.com" target="_blank" rel="noopener"><img src="img/salesqa.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the SalesQA dashboard listing scored sales conversations"></a>
           <div class="card-top">
-            <span class="card-index">11</span>
+            <span class="card-index">12</span>
             <h3>SalesQA</h3>
           </div>
           <p>An automation that scores sales conversations against six criteria out of 100, flags weak chats and sends a weekly quality report, with a live dashboard for conversations, staff ranking and reports. Four n8n workflows plus a rule-based Arabic evaluation engine, so it runs without any AI key.</p>
@@ -305,7 +321,7 @@
         <article class="card">
           <a class="card-shot" href="https://feky-farm.onrender.com" target="_blank" rel="noopener"><img src="img/agricore-dashboard.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the AgriCore owner dashboard with farm totals, revenue and expenses"></a>
           <div class="card-top">
-            <span class="card-index">12</span>
+            <span class="card-index">13</span>
             <h3>AgriCore — Farm Management System</h3>
           </div>
           <p>An Arabic RTL farm management system with separate logins and permissions for the farm owner and his agricultural engineers. Each farm has its own page: pesticides with dose and safety period, warehouse stock with low-stock alerts, purchases with invoice lines, payroll with attendance and advances, paid and unpaid invoices, photos and field visits. Reports run per section, per farm and across all farms and export to PDF, and every change lands in a read-only activity log.</p>
@@ -321,7 +337,7 @@
         <article class="card">
           <a class="card-shot" href="https://game-topup-store.onrender.com" target="_blank" rel="noopener"><img src="img/game-topup.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the شحنة store home page with game and app top-up cards"></a>
           <div class="card-top">
-            <span class="card-index">13</span>
+            <span class="card-index">14</span>
             <h3>شحنة (Game Top-Up Store)</h3>
           </div>
           <p>A bilingual Arabic/English store for topping up games and apps: a catalogue with per-package prices, player-account validation at checkout, order tracking with automatic refunds when a top-up fails, and an admin dashboard for revenue, orders and products. Top-ups run through a mock provider that swaps for a real one in a single file.</p>
@@ -335,7 +351,7 @@
         </article>
 
       </div>
-      <p class="demo-note">The thirteen demos run on free hosting. The first visit can take up to a minute to wake.</p>
+      <p class="demo-note">The fourteen demos run on free hosting. The first visit can take up to a minute to wake.</p>
     </div>
   </section>
 

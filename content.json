@@ -69,7 +69,7 @@
     "heading": "Computer science, then a lot of building.",
     "paragraphs": [
       "I graduated in Computer Science from the Obour Higher Institute of Management, Computers and Information Systems, then trained as a MERN stack developer: MongoDB, Express, React and Node.js.",
-      "I build full-stack apps end to end. That ranges from a gym platform with a plan generator and admin panel, a restaurant app and an online store with stock-safe checkout, to real-time work like a live chat with WebRTC video calls, a live auction and a TikTok-style streaming app. I have also built a collaborative code editor, a PDF question-answering assistant, a team task board, a home nursing marketplace, an automation that scores sales chats, and two Arabic-first apps, one for a poultry farm's money and one for game top-ups.",
+      "I build full-stack apps end to end. That ranges from a gym platform with a plan generator and admin panel, a restaurant app and an online store with stock-safe checkout, to real-time work like a live chat with WebRTC video calls, a live auction and a TikTok-style streaming app. I have also built a collaborative code editor, a PDF question-answering assistant, a team task board, a home nursing marketplace, an automation that scores sales chats, and two Arabic-first apps, one for a poultry farm's money and one for game top-ups. Most recently a payment integration demo: Stripe Checkout, signed webhooks, refunds and an order state machine.",
       "Outside development I work with IT systems and prompt engineering, and I pick up new tools quickly. I work in Arabic and English."
     ]
   },
@@ -123,8 +123,25 @@
   "projects": {
     "label": "Projects",
     "heading": "Selected work",
-    "note": "The thirteen demos run on free hosting. The first visit can take up to a minute to wake.",
+    "note": "The fourteen demos run on free hosting. The first visit can take up to a minute to wake.",
     "items": [
+      {
+        "title": "PayFlow — payment gateway integration",
+        "description": "A storefront wired to a payment gateway end to end: hosted checkout, webhooks verified by signature, an order state machine that tolerates duplicate and out-of-order events, refunds, and a reconciliation path for when the browser comes back before the webhook. Runs on Stripe Checkout with test keys, or on a built-in sandbox gateway that accepts the Stripe test cards, so the live demo works for any visitor with no account.",
+        "image": "img/payflow.jpg",
+        "imageAlt": "Screenshot of the PayFlow demo shop",
+        "imageWidth": "1200",
+        "imageHeight": "750",
+        "tags": [
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Stripe Checkout",
+          "Webhooks"
+        ],
+        "liveUrl": "https://payflow-8785.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/payflow"
+      },
       {
         "title": "FitPower",
         "description": "A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.",
