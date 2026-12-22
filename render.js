@@ -29,6 +29,35 @@
     return '<a href="' + attr(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
   }
 
+  /* device mockup: laptop, tablet and phone sharing one project screenshot */
+  function stage(p) {
+    var shot = p.image || '';
+    var alt = p.imageAlt || ('Screenshot of ' + (p.title || 'the project'));
+    var phoneShot = p.imagePhone || shot;
+    var tabletShot = p.imageTablet || shot;
+    var out = [];
+    out.push('        <div class="stage">');
+    out.push('          <div class="dev dev-laptop">');
+    out.push('            <div class="dev-screen">' + (shot
+      ? '<img src="' + attr(shot) + '" loading="lazy" decoding="async" alt="' + attr(alt + ' on a laptop') + '">'
+      : '<span class="dev-empty"></span>') + '</div>');
+    out.push('            <span class="dev-deck" aria-hidden="true"></span>');
+    out.push('          </div>');
+    out.push('          <div class="dev dev-tablet">');
+    out.push('            <div class="dev-screen">' + (tabletShot
+      ? '<img src="' + attr(tabletShot) + '" loading="lazy" decoding="async" alt="' + attr(alt + ' on a tablet') + '">'
+      : '<span class="dev-empty"></span>') + '</div>');
+    out.push('          </div>');
+    out.push('          <div class="dev dev-phone">');
+    out.push('            <div class="dev-screen">' + (phoneShot
+      ? '<img src="' + attr(phoneShot) + '" loading="lazy" decoding="async" alt="' + attr(alt + ' on a phone') + '">'
+      : '<span class="dev-empty"></span>') + '</div>');
+    out.push('            <i class="dev-notch" aria-hidden="true"></i>');
+    out.push('          </div>');
+    out.push('        </div>');
+    return out.join('\n');
+  }
+
   function renderSite(c) {
     c = c || {};
     var site = c.site || {};
@@ -42,6 +71,23 @@
     var out = [];
     var i, j;
 
+    /* hero name split: first word plain, the rest in the gradient */
+    var nameWords = txt(hero.name).trim().split(/\s+/);
+    var nameFirst = nameWords.shift() || '';
+    var nameRest = nameWords.join(' ');
+
+    /* marquee words: every skill once, in content order */
+    var marquee = [];
+    var groups = skills.groups || [];
+    for (i = 0; i < groups.length; i++) {
+      var gi = (groups[i] || {}).items || [];
+      for (j = 0; j < gi.length; j++) {
+        var w = txt(gi[j]).trim();
+        if (w && marquee.indexOf(w) === -1) marquee.push(w);
+      }
+    }
+    if (!marquee.length) marquee = ['React', 'Node.js', 'Express', 'MongoDB'];
+
     out.push('<!DOCTYPE html>');
     out.push('<html lang="' + attr(site.lang || 'en') + '">');
     out.push('<head>');
@@ -52,144 +98,126 @@
     out.push('<meta property="og:title" content="' + attr(site.ogTitle || site.title) + '">');
     out.push('<meta property="og:description" content="' + attr(site.ogDescription || site.description) + '">');
     out.push('<meta property="og:type" content="website">');
-    out.push('<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">');
-    out.push('<meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)">');
+    out.push('<meta name="theme-color" content="#05061a">');
     out.push('<link rel="icon" href="' + attr(site.favicon) + '">');
+    out.push('<link rel="stylesheet" href="fonts/fonts.css">');
     out.push('<link rel="stylesheet" href="styles.css">');
+    out.push('<noscript><style>.reveal{opacity:1;transform:none}.hero-name .line>span{transform:none}</style></noscript>');
     out.push('</head>');
     out.push('<body>');
     out.push('');
-    out.push('<header class="site-header">');
-    out.push('  <div class="wrap">');
-    out.push('    <div class="topbar">');
-    out.push('      <div class="mark">' + esc(site.markFirst) + ' <span>' + esc(site.markLast) + '</span></div>');
-    out.push('      <nav class="topbar-links" aria-label="Contact">');
-    if (site.github) out.push('        ' + ext(site.github, site.githubLabel || 'GitHub'));
-    if (site.linkedin) out.push('        ' + ext(site.linkedin, site.linkedinLabel || 'LinkedIn'));
-    out.push('      </nav>');
+    out.push('<div class="bg" aria-hidden="true">');
+    out.push('  <span class="bg-glow g1"></span>');
+    out.push('  <span class="bg-glow g2"></span>');
+    out.push('  <span class="bg-glow g3"></span>');
+    out.push('  <span class="bg-grid"></span>');
+    out.push('  <span class="bg-grid major"></span>');
+    out.push('  <span class="bg-sweep"></span>');
+    out.push('  <span class="bg-grain"></span>');
+    out.push('</div>');
+    out.push('<span class="cursor-glow" id="cursorGlow" aria-hidden="true"></span>');
+    out.push('<span class="scroll-bar" aria-hidden="true"><i id="scrollBar"></i></span>');
+    out.push('');
+    out.push('<header class="nav" id="nav">');
+    out.push('  <div class="nav-inner">');
+    out.push('    <a class="brand" href="#top">');
+    out.push('      <span class="brand-dot" aria-hidden="true"></span>');
+    out.push('      <span class="brand-word">' + esc(site.markFirst) + ' <em>' + esc(site.markLast) + '</em></span>');
+    out.push('    </a>');
+    out.push('    <nav class="nav-links" aria-label="Sections">');
+    out.push('      <a href="#work">Work</a>');
+    out.push('      <a href="#skills">Skills</a>');
+    out.push('      <a href="#about">About</a>');
+    out.push('      <a href="#contact">Contact</a>');
+    out.push('    </nav>');
+    out.push('    <div class="nav-cta">');
+    out.push('      <a class="btn btn-lime btn-sm" href="cv.pdf" target="_blank" rel="noopener">CV</a>');
     out.push('    </div>');
     out.push('  </div>');
     out.push('</header>');
     out.push('');
-    out.push('<main>');
+    out.push('<main id="top">');
     out.push('');
-
-    /* hero */
-    out.push('  <div class="wrap hero">');
-    out.push('    <div class="hero-inner">');
-    out.push('      <div class="hero-main">');
-    if (hero.portrait) {
-      out.push('        <img class="portrait" src="' + attr(hero.portrait) + '" width="400" height="400" alt="' + attr(hero.portraitAlt || '') + '" decoding="async">');
-    }
-    if (hero.eyebrow) out.push('        <p class="eyebrow">' + esc(hero.eyebrow) + '</p>');
-    out.push('        <h1>' + esc(hero.name) + '</h1>');
+    out.push('  <section class="hero">');
+    out.push('    <div class="wrap hero-grid">');
+    out.push('      <div class="hero-copy">');
+    if (hero.eyebrow) out.push('        <p class="eyebrow"><i aria-hidden="true"></i>' + esc(hero.eyebrow) + '</p>');
+    out.push('        <h1 class="hero-name">');
+    out.push('          <span class="line"><span>' + esc(nameFirst) + '</span></span>');
+    if (nameRest) out.push('          <span class="line"><span class="grad">' + esc(nameRest) + '</span></span>');
+    out.push('        </h1>');
     if (hero.lede) out.push('        <p class="lede">' + esc(hero.lede) + '</p>');
     var buttons = hero.buttons || [];
     if (buttons.length) {
-      out.push('        <div class="actions">');
+      out.push('        <div class="hero-cta">');
       for (i = 0; i < buttons.length; i++) {
         var b = buttons[i] || {};
         if (!b.label || !b.href) continue;
-        var cls = 'btn' + (b.primary ? ' btn-primary' : '');
-        var ext2 = b.external === false ? '' : ' target="_blank" rel="noopener"';
-        if (b.href.charAt(0) === '#') ext2 = '';
-        out.push('          <a class="' + cls + '" href="' + attr(b.href) + '"' + ext2 + '>' + esc(b.label) + '</a>');
+        var cls = 'btn' + (b.primary ? ' btn-primary' : ' btn-ghost');
+        var tg = b.external === false ? '' : ' target="_blank" rel="noopener"';
+        if (b.href.charAt(0) === '#') tg = '';
+        out.push('          <a class="' + cls + '" href="' + attr(b.href) + '"' + tg + '>' + esc(b.label) + '</a>');
       }
       out.push('        </div>');
     }
     out.push('      </div>');
+    out.push('      <div class="hero-side">');
+    if (hero.portrait) {
+      out.push('        <div class="portrait-frame">');
+      out.push('          <img class="portrait" src="' + attr(hero.portrait) + '" width="400" height="400" alt="' + attr(hero.portraitAlt || '') + '" decoding="async">');
+      out.push('        </div>');
+    }
     var facts = c.facts || [];
     if (facts.length) {
-      out.push('      <aside class="fact-panel" aria-label="At a glance">');
-      out.push('        <dl>');
+      out.push('        <aside class="fact-panel" aria-label="At a glance">');
+      out.push('          <p class="fact-title">At a glance</p>');
+      out.push('          <dl>');
       for (i = 0; i < facts.length; i++) {
         var f = facts[i] || {};
         if (!f.label) continue;
-        out.push('          <div><dt>' + esc(f.label) + '</dt><dd>' + nl2br(f.value) + '</dd></div>');
+        out.push('            <div><dt>' + esc(f.label) + '</dt><dd>' + nl2br(f.value) + '</dd></div>');
       }
-      out.push('        </dl>');
-      out.push('      </aside>');
+      out.push('          </dl>');
+      out.push('        </aside>');
     }
+    out.push('      </div>');
     out.push('    </div>');
-    out.push('  </div>');
-    out.push('');
-    out.push('  <div class="wrap"><hr class="rule"></div>');
-    out.push('');
-
-    /* about */
-    out.push('  <section class="about" id="about">');
-    out.push('    <div class="wrap">');
-    out.push('      <p class="section-label">' + esc(about.label || 'About') + '</p>');
-    out.push('      <h2>' + esc(about.heading) + '</h2>');
-    var paras = about.paragraphs || [];
-    for (i = 0; i < paras.length; i++) {
-      if (txt(paras[i]).trim() === '') continue;
-      out.push('      <p>' + esc(paras[i]) + '</p>');
-    }
-    out.push('    </div>');
-    out.push('  </section>');
-    out.push('');
-    out.push('  <div class="wrap"><hr class="rule"></div>');
-    out.push('');
-
-    /* skills */
-    out.push('  <section id="skills">');
-    out.push('    <div class="wrap">');
-    out.push('      <p class="section-label">' + esc(skills.label || 'Skills') + '</p>');
-    out.push('      <h2>' + esc(skills.heading) + '</h2>');
-    out.push('      <div class="skill-groups">');
-    var groups = skills.groups || [];
-    for (i = 0; i < groups.length; i++) {
-      var g = groups[i] || {};
-      if (!g.title) continue;
-      out.push('        <div class="skill-group">');
-      out.push('          <h3>' + esc(g.title) + '</h3>');
-      out.push('          <ul class="chips">');
-      var items = g.items || [];
-      for (j = 0; j < items.length; j++) {
-        if (txt(items[j]).trim() === '') continue;
-        out.push('            <li>' + esc(items[j]) + '</li>');
-      }
-      out.push('          </ul>');
-      out.push('        </div>');
-    }
+    out.push('    <div class="marquee" aria-hidden="true">');
+    out.push('      <div class="marquee-track">');
+    var strip = [];
+    for (i = 0; i < marquee.length; i++) strip.push('<span>' + esc(marquee[i]) + '</span><i></i>');
+    out.push('        ' + strip.join(''));
+    out.push('        ' + strip.join(''));
     out.push('      </div>');
     out.push('    </div>');
     out.push('  </section>');
     out.push('');
-    out.push('  <div class="wrap"><hr class="rule"></div>');
-    out.push('');
 
     /* projects */
-    out.push('  <section id="projects">');
+    out.push('  <section class="section" id="work">');
     out.push('    <div class="wrap">');
-    out.push('      <p class="section-label">' + esc(projects.label || 'Projects') + '</p>');
-    out.push('      <h2>' + esc(projects.heading) + '</h2>');
-    out.push('      <div class="projects-grid">');
-    var list = projects.items || [];
+    out.push('      <div class="sec-head">');
+    out.push('        <div>');
+    out.push('          <p class="sec-label">' + esc(projects.label || 'Projects') + '</p>');
+    out.push('          <h2 class="h2">' + esc(projects.heading) + '</h2>');
+    out.push('        </div>');
+    var plist = projects.items || [];
+    var shown = 0;
+    for (i = 0; i < plist.length; i++) if ((plist[i] || {}).title) shown++;
+    out.push('        <p class="sec-sub">' + shown + ' projects, each one built end to end and running live. Click a link to open it.</p>');
+    out.push('      </div>');
+    out.push('      <div class="work-list">');
     var n = 0;
-    for (i = 0; i < list.length; i++) {
-      var p = list[i] || {};
+    for (i = 0; i < plist.length; i++) {
+      var p = plist[i] || {};
       if (!p.title) continue;
       n++;
       out.push('');
-      out.push('        <article class="card">');
-      if (p.image) {
-        var img = '<img src="' + attr(p.image) + '"' +
-          (p.imageWidth ? ' width="' + attr(p.imageWidth) + '"' : '') +
-          (p.imageHeight ? ' height="' + attr(p.imageHeight) + '"' : '') +
-          ' loading="lazy" alt="' + attr(p.imageAlt || 'Screenshot of ' + p.title) + '">';
-        var shotHref = p.liveUrl || p.codeUrl || '';
-        if (shotHref) {
-          out.push('          <a class="card-shot" href="' + attr(shotHref) + '" target="_blank" rel="noopener">' + img + '</a>');
-        } else {
-          out.push('          <div class="card-shot">' + img + '</div>');
-        }
-      }
-      out.push('          <div class="card-top">');
-      out.push('            <span class="card-index">' + pad2(n) + '</span>');
-      out.push('            <h3>' + esc(p.title) + '</h3>');
-      out.push('          </div>');
+      out.push('      <article class="work reveal">');
+      out.push(stage(p));
+      out.push('        <div class="work-body">');
+      out.push('          <span class="work-index">' + pad2(n) + '</span>');
+      out.push('          <h3>' + esc(p.title) + '</h3>');
       if (p.description) out.push('          <p>' + esc(p.description) + '</p>');
       var tags = p.tags || [];
       if (tags.length) {
@@ -205,74 +233,156 @@
         }
       }
       if (p.liveUrl || p.codeUrl) {
-        out.push('          <div class="card-links">');
-        if (p.liveUrl) out.push('            ' + ext(p.liveUrl, p.liveLabel || 'Live demo'));
-        if (p.codeUrl) out.push('            ' + ext(p.codeUrl, p.codeLabel || 'Code'));
+        out.push('          <div class="work-links">');
+        if (p.liveUrl) out.push('            <a class="link-arrow" href="' + attr(p.liveUrl) + '" target="_blank" rel="noopener">' + esc(p.liveLabel || 'Live demo') + ' <span aria-hidden="true">&#8599;</span></a>');
+        if (p.codeUrl) out.push('            <a class="link-arrow" href="' + attr(p.codeUrl) + '" target="_blank" rel="noopener">' + esc(p.codeLabel || 'Code') + ' <span aria-hidden="true">&#8599;</span></a>');
         out.push('          </div>');
       }
-      out.push('        </article>');
+      out.push('        </div>');
+      out.push('      </article>');
     }
-    if (n > 0) out.push('');
+    out.push('');
     out.push('      </div>');
     if (projects.note) out.push('      <p class="demo-note">' + esc(projects.note) + '</p>');
     out.push('    </div>');
     out.push('  </section>');
     out.push('');
-    out.push('  <div class="wrap"><hr class="rule"></div>');
-    out.push('');
 
-    /* languages */
-    out.push('  <section id="languages">');
+    /* skills */
+    out.push('  <section class="section" id="skills">');
     out.push('    <div class="wrap">');
-    out.push('      <p class="section-label">' + esc(langs.label || 'Languages') + '</p>');
-    out.push('      <h2>' + esc(langs.heading) + '</h2>');
-    var langItems = langs.items || [];
-    if (langItems.length) {
-      out.push('      <ul class="langs">');
-      for (i = 0; i < langItems.length; i++) {
-        var L = langItems[i] || {};
-        if (!L.name) continue;
-        out.push('        <li><strong>' + esc(L.name) + '</strong>' + (L.level ? '<span>' + esc(L.level) + '</span>' : '') + '</li>');
+    out.push('      <div class="sec-head">');
+    out.push('        <div>');
+    out.push('          <p class="sec-label">' + esc(skills.label || 'Skills') + '</p>');
+    out.push('          <h2 class="h2">' + esc(skills.heading) + '</h2>');
+    out.push('        </div>');
+    out.push('      </div>');
+    out.push('      <div class="skill-groups">');
+    for (i = 0; i < groups.length; i++) {
+      var g = groups[i] || {};
+      if (!g.title) continue;
+      out.push('        <div class="skill-card reveal">');
+      out.push('          <h3>' + esc(g.title) + '</h3>');
+      out.push('          <ul class="chips">');
+      var items = g.items || [];
+      for (j = 0; j < items.length; j++) {
+        if (txt(items[j]).trim() === '') continue;
+        out.push('            <li>' + esc(items[j]) + '</li>');
       }
-      out.push('      </ul>');
+      out.push('          </ul>');
+      out.push('        </div>');
     }
+    out.push('      </div>');
     out.push('    </div>');
     out.push('  </section>');
     out.push('');
-    out.push('  <div class="wrap"><hr class="rule"></div>');
+
+    /* about */
+    out.push('  <section class="section" id="about">');
+    out.push('    <div class="wrap about-grid">');
+    out.push('      <div class="about-head">');
+    out.push('        <p class="sec-label">' + esc(about.label || 'About') + '</p>');
+    out.push('        <h2 class="h2">' + esc(about.heading) + '</h2>');
+    var langItems = langs.items || [];
+    if (langItems.length) {
+      out.push('        <ul class="langs">');
+      for (i = 0; i < langItems.length; i++) {
+        var L = langItems[i] || {};
+        if (!L.name) continue;
+        out.push('          <li><strong>' + esc(L.name) + '</strong>' + (L.level ? '<span>' + esc(L.level) + '</span>' : '') + '</li>');
+      }
+      out.push('        </ul>');
+    }
+    out.push('      </div>');
+    out.push('      <div class="about-body">');
+    var paras = about.paragraphs || [];
+    for (i = 0; i < paras.length; i++) {
+      if (txt(paras[i]).trim() === '') continue;
+      out.push('        <p>' + esc(paras[i]) + '</p>');
+    }
+    out.push('      </div>');
+    out.push('    </div>');
+    out.push('  </section>');
     out.push('');
 
     /* contact */
-    out.push('  <section id="contact">');
+    out.push('  <section class="section" id="contact">');
     out.push('    <div class="wrap">');
-    out.push('      <p class="section-label">' + esc(contact.label || 'Contact') + '</p>');
-    out.push('      <h2>' + esc(contact.heading) + '</h2>');
+    out.push('      <div class="contact-card">');
+    out.push('        <div>');
+    out.push('          <p class="sec-label">' + esc(contact.label || 'Contact') + '</p>');
+    out.push('          <h2 class="h2">' + esc(contact.heading) + '</h2>');
+    out.push('        </div>');
     var links = contact.links || [];
     if (links.length) {
-      out.push('      <ul class="contact-links">');
+      out.push('        <ul class="contact-links">');
       for (i = 0; i < links.length; i++) {
         var k = links[i] || {};
         if (!k.href) continue;
         var target = k.href.indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noopener"';
-        out.push('        <li>');
-        out.push('          <a href="' + attr(k.href) + '"' + target + '>');
-        out.push('            <span>' + esc(k.label) + '</span><span class="where">' + esc(k.value) + '</span>');
-        out.push('          </a>');
-        out.push('        </li>');
+        out.push('          <li><a href="' + attr(k.href) + '"' + target + '>');
+        out.push('            <span class="c-label">' + esc(k.label) + '</span>');
+        out.push('            <span class="c-value">' + esc(k.value) + '</span>');
+        out.push('            <span class="c-arrow" aria-hidden="true">&#8599;</span>');
+        out.push('          </a></li>');
       }
-      out.push('      </ul>');
+      out.push('        </ul>');
     }
+    out.push('      </div>');
     out.push('    </div>');
     out.push('  </section>');
     out.push('');
     out.push('</main>');
     out.push('');
     out.push('<footer>');
-    out.push('  <div class="wrap">');
+    out.push('  <div class="wrap footer-inner">');
     out.push('    <span>' + esc(footer.copyright) + '</span>');
-    out.push('    <span>' + esc(footer.note) + '</span>');
+    out.push('    <span class="footer-note">' + esc(footer.note) + '</span>');
     out.push('  </div>');
     out.push('</footer>');
+    out.push('');
+    out.push('<script>');
+    out.push('(function(){');
+    out.push('  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;');
+    out.push('  var nav = document.getElementById("nav");');
+    out.push('  var bar = document.getElementById("scrollBar");');
+    out.push('  var glow = document.getElementById("cursorGlow");');
+    out.push('  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));');
+    out.push('  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });');
+    out.push('  function onScroll(){');
+    out.push('    var y = window.scrollY || document.documentElement.scrollTop;');
+    out.push('    var h = document.documentElement.scrollHeight - window.innerHeight;');
+    out.push('    if (bar) bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";');
+    out.push('    if (nav) nav.classList.toggle("scrolled", y > 24);');
+    out.push('    if (y < window.innerHeight * 0.45) links.forEach(function(a){ a.classList.remove("active"); });');
+    out.push('  }');
+    out.push('  window.addEventListener("scroll", onScroll, { passive: true });');
+    out.push('  onScroll();');
+    out.push('  if (!reduce) {');
+    out.push('    window.addEventListener("pointermove", function(e){');
+    out.push('      if (!glow || e.pointerType === "touch") return;');
+    out.push('      glow.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";');
+    out.push('      glow.style.opacity = "1";');
+    out.push('    }, { passive: true });');
+    out.push('  }');
+    out.push('  if ("IntersectionObserver" in window) {');
+    out.push('    var io = new IntersectionObserver(function(entries){');
+    out.push('      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });');
+    out.push('    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });');
+    out.push('    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ io.observe(el); });');
+    out.push('    var navIo = new IntersectionObserver(function(entries){');
+    out.push('      entries.forEach(function(en){');
+    out.push('        if (!en.isIntersecting) return;');
+    out.push('        var id = "#" + en.target.id;');
+    out.push('        links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === id); });');
+    out.push('      });');
+    out.push('    }, { rootMargin: "-45% 0px -45% 0px" });');
+    out.push('    sections.forEach(function(s){ if (s) navIo.observe(s); });');
+    out.push('  } else {');
+    out.push('    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ el.classList.add("in"); });');
+    out.push('  }');
+    out.push('})();');
+    out.push('</script>');
     out.push('');
     out.push('</body>');
     out.push('</html>');

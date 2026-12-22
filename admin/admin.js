@@ -721,6 +721,13 @@
       hint: 'What the picture shows, for screen readers and search engines.'
     }));
 
+    body.appendChild(field('Tablet image path', p.imageTablet, function (v) { p.imageTablet = v.trim(); }, {
+      hint: 'Optional. The 4:3 crop shown in the tablet mockup. Empty means the main image is used.'
+    }));
+    body.appendChild(field('Phone image path', p.imagePhone, function (v) { p.imagePhone = v.trim(); }, {
+      hint: 'Optional. The tall crop shown in the phone mockup. Empty means the main image is used.'
+    }));
+
     body.appendChild(field('Live link', p.liveUrl, function (v) { p.liveUrl = v.trim(); }, { hint: 'Leave empty to hide the "Live demo" link.' }));
     body.appendChild(field('Code link', p.codeUrl, function (v) { p.codeUrl = v.trim(); }, { hint: 'Leave empty to hide the "Code" link.' }));
     body.appendChild(lineList('Tags', p.tags, { rows: 4, hint: 'One per line, e.g. React.' }));

@@ -8,72 +8,503 @@
 <meta property="og:title" content="Osama Atef | Software Engineer">
 <meta property="og:description" content="Computer Science graduate and MERN stack developer. Full-stack projects built with React, Node.js, Express and MongoDB.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4e'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EOA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#05061a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305061a'/%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='none' stroke='%231540fe' stroke-opacity='.55'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='700' fill='%23a8fd2c' text-anchor='middle'%3EOA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}.hero-name .line>span{transform:none}</style></noscript>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap">
-    <div class="topbar">
-      <div class="mark">Osama <span>Atef</span></div>
-      <nav class="topbar-links" aria-label="Contact">
-        <a href="https://github.com/osamaatif33" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/osama-atif-6b4a85239" target="_blank" rel="noopener">LinkedIn</a>
-      </nav>
+<div class="bg" aria-hidden="true">
+  <span class="bg-glow g1"></span>
+  <span class="bg-glow g2"></span>
+  <span class="bg-glow g3"></span>
+  <span class="bg-grid"></span>
+  <span class="bg-grid major"></span>
+  <span class="bg-sweep"></span>
+  <span class="bg-grain"></span>
+</div>
+<span class="cursor-glow" id="cursorGlow" aria-hidden="true"></span>
+<span class="scroll-bar" aria-hidden="true"><i id="scrollBar"></i></span>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-word">Osama <em>Atef</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-lime btn-sm" href="cv.pdf" target="_blank" rel="noopener">CV</a>
     </div>
   </div>
 </header>
 
-<main>
+<main id="top">
 
-  <div class="wrap hero">
-    <div class="hero-inner">
-      <div class="hero-main">
-        <img class="portrait" src="photo.jpg" width="400" height="400" alt="Portrait of Osama Atef" decoding="async">
-        <p class="eyebrow">Computer Science graduate · Egypt</p>
-        <h1>Osama Atef</h1>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><i aria-hidden="true"></i>Computer Science graduate · Egypt</p>
+        <h1 class="hero-name">
+          <span class="line"><span>Osama</span></span>
+          <span class="line"><span class="grad">Atef</span></span>
+        </h1>
         <p class="lede">I build full-stack web apps with React, Node.js, Express and MongoDB, including real-time features.</p>
-        <div class="actions">
+        <div class="hero-cta">
           <a class="btn btn-primary" href="#projects">See projects</a>
-          <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
-          <a class="btn" href="https://github.com/osamaatif33" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/osama-atif-6b4a85239" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+          <a class="btn btn-ghost" href="https://github.com/osamaatif33" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/osama-atif-6b4a85239" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <aside class="fact-panel" aria-label="At a glance">
-        <dl>
-          <div><dt>Education</dt><dd>B.Sc. Computer Science, 2021 - 2025<br>Obour Higher Institute of Management, Computers and Information Systems</dd></div>
-          <div><dt>Focus</dt><dd>React, Node.js, Express, MongoDB</dd></div>
-          <div><dt>Languages</dt><dd>Arabic, English</dd></div>
-          <div><dt>GitHub</dt><dd>@osamaatif33</dd></div>
-        </dl>
-      </aside>
+      <div class="hero-side">
+        <div class="portrait-frame">
+          <img class="portrait" src="photo.jpg" width="400" height="400" alt="Portrait of Osama Atef" decoding="async">
+        </div>
+        <aside class="fact-panel" aria-label="At a glance">
+          <p class="fact-title">At a glance</p>
+          <dl>
+            <div><dt>Education</dt><dd>B.Sc. Computer Science, 2021 - 2025<br>Obour Higher Institute of Management, Computers and Information Systems</dd></div>
+            <div><dt>Focus</dt><dd>React, Node.js, Express, MongoDB</dd></div>
+            <div><dt>Languages</dt><dd>Arabic, English</dd></div>
+            <div><dt>GitHub</dt><dd>@osamaatif33</dd></div>
+          </dl>
+        </aside>
+      </div>
     </div>
-  </div>
-
-  <div class="wrap"><hr class="rule"></div>
-
-  <section class="about" id="about">
-    <div class="wrap">
-      <p class="section-label">About</p>
-      <h2>Computer science, then a lot of building.</h2>
-      <p>I graduated in Computer Science from the Obour Higher Institute of Management, Computers and Information Systems, then trained as a MERN stack developer: MongoDB, Express, React and Node.js.</p>
-      <p>I build full-stack apps end to end. That ranges from a gym platform with a plan generator and admin panel, a restaurant app and an online store with stock-safe checkout, to real-time work like a live chat with WebRTC video calls, a live auction and a TikTok-style streaming app. I have also built a collaborative code editor, a PDF question-answering assistant, a team task board, a home nursing marketplace, an automation that scores sales chats, and two Arabic-first apps, one for a poultry farm's money and one for game top-ups. Most recently a payment integration demo: Stripe Checkout, signed webhooks, refunds and an order state machine.</p>
-      <p>Outside development I work with IT systems and prompt engineering, and I pick up new tools quickly. I work in Arabic and English.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>React</span><i></i><span>JavaScript (ES6+)</span><i></i><span>HTML5</span><i></i><span>CSS3</span><i></i><span>React Router</span><i></i><span>Vite</span><i></i><span>Responsive design</span><i></i><span>Node.js</span><i></i><span>Express</span><i></i><span>MongoDB</span><i></i><span>Mongoose</span><i></i><span>REST APIs</span><i></i><span>WebSockets (Socket.IO)</span><i></i><span>WebRTC</span><i></i><span>JWT</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>npm</span><i></i><span>VS Code</span><i></i><span>IT support</span><i></i><span>Prompt engineering</span><i></i>
+        <span>React</span><i></i><span>JavaScript (ES6+)</span><i></i><span>HTML5</span><i></i><span>CSS3</span><i></i><span>React Router</span><i></i><span>Vite</span><i></i><span>Responsive design</span><i></i><span>Node.js</span><i></i><span>Express</span><i></i><span>MongoDB</span><i></i><span>Mongoose</span><i></i><span>REST APIs</span><i></i><span>WebSockets (Socket.IO)</span><i></i><span>WebRTC</span><i></i><span>JWT</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>npm</span><i></i><span>VS Code</span><i></i><span>IT support</span><i></i><span>Prompt engineering</span><i></i>
+      </div>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
-
-  <section id="skills">
+  <section class="section" id="work">
     <div class="wrap">
-      <p class="section-label">Skills</p>
-      <h2>What I work with</h2>
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">Projects</p>
+          <h2 class="h2">Selected work</h2>
+        </div>
+        <p class="sec-sub">14 projects, each one built end to end and running live. Click a link to open it.</p>
+      </div>
+      <div class="work-list">
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/payflow.jpg" loading="lazy" decoding="async" alt="Screenshot of the PayFlow demo shop on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/payflow-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the PayFlow demo shop on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/payflow-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the PayFlow demo shop on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">01</span>
+          <h3>PayFlow — payment gateway integration</h3>
+          <p>A storefront wired to a payment gateway end to end: hosted checkout, webhooks verified by signature, an order state machine that tolerates duplicate and out-of-order events, refunds, and a reconciliation path for when the browser comes back before the webhook. Runs on Stripe Checkout with test keys, or on a built-in sandbox gateway that accepts the Stripe test cards, so the live demo works for any visitor with no account.</p>
+          <ul class="tags">
+            <li>Node.js</li><li>Express</li><li>MongoDB</li><li>Stripe Checkout</li><li>Webhooks</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://payflow-8785.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/payflow" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/fitpower.jpg" loading="lazy" decoding="async" alt="Screenshot of the FitPower home page on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/fitpower-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the FitPower home page on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/fitpower-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the FitPower home page on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">02</span>
+          <h3>FitPower</h3>
+          <p>A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.</p>
+          <ul class="tags">
+            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://fitpower.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/fitpower" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/nile-ember.jpg" loading="lazy" decoding="async" alt="Screenshot of the Nile and Ember restaurant home page on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/nile-ember-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the Nile and Ember restaurant home page on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/nile-ember-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the Nile and Ember restaurant home page on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">03</span>
+          <h3>Nile &amp; Ember Restaurant</h3>
+          <p>A restaurant app: menu with search and dietary filters, pickup or delivery checkout, table reservations with per-slot seat capacity, an order tracking page and an admin dashboard. Cart prices are recomputed on the server.</p>
+          <ul class="tags">
+            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://nile-ember-restaurant.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/nile-ember-restaurant" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/os-store.jpg" loading="lazy" decoding="async" alt="Screenshot of the OS Store home page on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/os-store-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the OS Store home page on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/os-store-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the OS Store home page on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">04</span>
+          <h3>OS Store</h3>
+          <p>An online store with text search, filters and pagination kept in the URL, server-priced carts with coupons, and a checkout that decrements stock atomically and rolls back when a line sells out. Reviews, order history and an admin dashboard.</p>
+          <ul class="tags">
+            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://os-store-lhde.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/os-store" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/pulsechat.jpg" loading="lazy" decoding="async" alt="Screenshot of PulseChat showing a live room with a typing indicator on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/pulsechat-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of PulseChat showing a live room with a typing indicator on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/pulsechat-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of PulseChat showing a live room with a typing indicator on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">05</span>
+          <h3>PulseChat</h3>
+          <p>A real-time group chat over WebSockets: rooms, live messages, typing indicators, online status and unread badges, plus 1:1 peer-to-peer video calls over WebRTC. JWT login for both the API and the socket, admin roles, and a small chat bot.</p>
+          <ul class="tags">
+            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Socket.IO</li><li>WebSockets</li><li>WebRTC</li><li>JWT</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://pulsechat-1neh.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/pulsechat" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/bidwave.jpg" loading="lazy" decoding="async" alt="Screenshot of the BidWave live auction board with countdowns and current bids on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/bidwave-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the BidWave live auction board with countdowns and current bids on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/bidwave-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the BidWave live auction board with countdowns and current bids on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">06</span>
+          <h3>BidWave</h3>
+          <p>A live auction over WebSockets: countdowns, prices and the leading bidder update instantly for everyone. Simultaneous bids are settled by one atomic database update, a last-second bid extends the clock, and an admin dashboard runs the auctions.</p>
+          <ul class="tags">
+            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Socket.IO</li><li>WebSockets</li><li>JWT</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://bidwave-k4od.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/bidwave" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/codesync.jpg" loading="lazy" decoding="async" alt="Screenshot of CodeSync, a live collaborative code editor with shared output and chat on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/codesync-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of CodeSync, a live collaborative code editor with shared output and chat on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/codesync-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of CodeSync, a live collaborative code editor with shared output and chat on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">07</span>
+          <h3>CodeSync</h3>
+          <p>A live collaborative code editor. Several people edit the same file at once with live cursors, and edits merge without conflicts using a Yjs CRDT over WebSockets. JavaScript and Python run in the browser and everyone sees the output.</p>
+          <ul class="tags">
+            <li>React</li><li>Node.js</li><li>WebSockets</li><li>Yjs (CRDT)</li><li>CodeMirror</li><li>WebAssembly</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://codesync-995n.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/codesync" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/documind.jpg" loading="lazy" decoding="async" alt="Screenshot of DocuMind answering questions about a PDF with page citations and a highlighted source on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/documind-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of DocuMind answering questions about a PDF with page citations and a highlighted source on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/documind-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of DocuMind answering questions about a PDF with page citations and a highlighted source on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">08</span>
+          <h3>DocuMind</h3>
+          <p>Ask a PDF questions and get answers with page citations. In-browser embeddings find passages by meaning, blended with BM25 keyword search, and clicking a citation opens the page with the source text highlighted. Optional LLM mode.</p>
+          <ul class="tags">
+            <li>React</li><li>pdf.js</li><li>Transformers.js</li><li>BM25</li><li>Node.js</li><li>RAG</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://documind-6tge.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/documind" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/livewave.jpg" loading="lazy" decoding="async" alt="Screenshot of the LiveWave home feed with live streams, viewer counts and the Go live button on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/livewave-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the LiveWave home feed with live streams, viewer counts and the Go live button on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/livewave-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the LiveWave home feed with live streams, viewer counts and the Go live button on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">09</span>
+          <h3>LiveWave</h3>
+          <p>A TikTok-style live streaming app. A host goes live from the camera or a bundled demo clip, viewers join with a six-character room code, and video runs peer to peer over WebRTC while chat, animated gifts and the gift leaderboard go through Socket.IO. The stream ends with a summary of peak viewers, gifts and messages.</p>
+          <ul class="tags">
+            <li>Node.js</li><li>Express</li><li>Socket.IO</li><li>WebRTC</li><li>Vanilla JS</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://livewave-demo.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/livewave-demo" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/teamflow.jpg" loading="lazy" decoding="async" alt="Screenshot of the TeamFlow dashboard with task counts, project progress and recent activity on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/teamflow-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the TeamFlow dashboard with task counts, project progress and recent activity on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/teamflow-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the TeamFlow dashboard with task counts, project progress and recent activity on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">10</span>
+          <h3>TeamFlow</h3>
+          <p>A project and task manager: JWT login, project workspaces with members, a drag-and-drop kanban board, comments, an activity feed, filters and a dashboard of open, due and overdue tasks. The hosted demo runs on an in-memory database, so data resets when the server restarts.</p>
+          <ul class="tags">
+            <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://teamflow-rn81.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/teamflow" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/nurselink.jpg" loading="lazy" decoding="async" alt="Screenshot of the NurseLink home page with services and the nurse catalogue on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/nurselink-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the NurseLink home page with services and the nurse catalogue on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/nurselink-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the NurseLink home page with services and the nurse catalogue on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">11</span>
+          <h3>NurseLink</h3>
+          <p>A home nursing marketplace for Cairo. Patients book vetted nurses for home visits and track each visit live, nurses are matched by zone and rating, and an admin approves nurses and settles the 20% commission. Three roles, with role-based access checked on every endpoint.</p>
+          <ul class="tags">
+            <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>MongoDB</li><li>JWT</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://nurselink-lr57.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/nurselink" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/salesqa.jpg" loading="lazy" decoding="async" alt="Screenshot of the SalesQA dashboard listing scored sales conversations on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/salesqa-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the SalesQA dashboard listing scored sales conversations on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/salesqa-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the SalesQA dashboard listing scored sales conversations on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">12</span>
+          <h3>SalesQA</h3>
+          <p>An automation that scores sales conversations against six criteria out of 100, flags weak chats and sends a weekly quality report, with a live dashboard for conversations, staff ranking and reports. Four n8n workflows plus a rule-based Arabic evaluation engine, so it runs without any AI key.</p>
+          <ul class="tags">
+            <li>n8n</li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://salesqa.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/salesqa" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/agricore-dashboard.jpg" loading="lazy" decoding="async" alt="Screenshot of the AgriCore owner dashboard with farm totals, revenue and expenses on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/agricore-dashboard-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the AgriCore owner dashboard with farm totals, revenue and expenses on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/agricore-dashboard-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the AgriCore owner dashboard with farm totals, revenue and expenses on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">13</span>
+          <h3>AgriCore — Farm Management System</h3>
+          <p>An Arabic RTL farm management system with separate logins and permissions for the farm owner and his agricultural engineers. Each farm has its own page: pesticides with dose and safety period, warehouse stock with low-stock alerts, purchases with invoice lines, payroll with attendance and advances, paid and unpaid invoices, photos and field visits. Reports run per section, per farm and across all farms and export to PDF, and every change lands in a read-only activity log.</p>
+          <ul class="tags">
+            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>jsPDF</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://feky-farm.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/feky-farm" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="stage">
+          <div class="dev dev-laptop">
+            <div class="dev-screen"><img src="img/game-topup.jpg" loading="lazy" decoding="async" alt="Screenshot of the شحنة store home page with game and app top-up cards on a laptop"></div>
+            <span class="dev-deck" aria-hidden="true"></span>
+          </div>
+          <div class="dev dev-tablet">
+            <div class="dev-screen"><img src="img/game-topup-tablet.jpg" loading="lazy" decoding="async" alt="Screenshot of the شحنة store home page with game and app top-up cards on a tablet"></div>
+          </div>
+          <div class="dev dev-phone">
+            <div class="dev-screen"><img src="img/game-topup-phone.jpg" loading="lazy" decoding="async" alt="Screenshot of the شحنة store home page with game and app top-up cards on a phone"></div>
+            <i class="dev-notch" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-index">14</span>
+          <h3>شحنة (Game Top-Up Store)</h3>
+          <p>A bilingual Arabic/English store for topping up games and apps: a catalogue with per-package prices, player-account validation at checkout, order tracking with automatic refunds when a top-up fails, and an admin dashboard for revenue, orders and products. Top-ups run through a mock provider that swaps for a real one in a single file.</p>
+          <ul class="tags">
+            <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
+          </ul>
+          <div class="work-links">
+            <a class="link-arrow" href="https://game-topup-store.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-arrow" href="https://github.com/osamaatif33/game-topup-store" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
+      </div>
+      <p class="demo-note">The fourteen demos run on free hosting. The first visit can take up to a minute to wake.</p>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">Skills</p>
+          <h2 class="h2">What I work with</h2>
+        </div>
+      </div>
       <div class="skill-groups">
-        <div class="skill-group">
+        <div class="skill-card reveal">
           <h3>Frontend</h3>
           <ul class="chips">
             <li>React</li>
@@ -85,7 +516,7 @@
             <li>Responsive design</li>
           </ul>
         </div>
-        <div class="skill-group">
+        <div class="skill-card reveal">
           <h3>Backend &amp; data</h3>
           <ul class="chips">
             <li>Node.js</li>
@@ -98,7 +529,7 @@
             <li>JWT</li>
           </ul>
         </div>
-        <div class="skill-group">
+        <div class="skill-card reveal">
           <h3>Tools</h3>
           <ul class="chips">
             <li>Git</li>
@@ -107,7 +538,7 @@
             <li>VS Code</li>
           </ul>
         </div>
-        <div class="skill-group">
+        <div class="skill-card reveal">
           <h3>Also</h3>
           <ul class="chips">
             <li>IT support</li>
@@ -118,290 +549,103 @@
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
-
-  <section id="projects">
-    <div class="wrap">
-      <p class="section-label">Projects</p>
-      <h2>Selected work</h2>
-      <div class="projects-grid">
-
-        <article class="card">
-          <a class="card-shot" href="https://payflow-8785.onrender.com" target="_blank" rel="noopener"><img src="img/payflow.jpg" width="1200" height="750" loading="lazy" alt="Screenshot of the PayFlow demo shop"></a>
-          <div class="card-top">
-            <span class="card-index">01</span>
-            <h3>PayFlow — payment gateway integration</h3>
-          </div>
-          <p>A storefront wired to a payment gateway end to end: hosted checkout, webhooks verified by signature, an order state machine that tolerates duplicate and out-of-order events, refunds, and a reconciliation path for when the browser comes back before the webhook. Runs on Stripe Checkout with test keys, or on a built-in sandbox gateway that accepts the Stripe test cards, so the live demo works for any visitor with no account.</p>
-          <ul class="tags">
-            <li>Node.js</li><li>Express</li><li>MongoDB</li><li>Stripe Checkout</li><li>Webhooks</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://payflow-8785.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/payflow" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://fitpower.onrender.com" target="_blank" rel="noopener"><img src="img/fitpower.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the FitPower home page"></a>
-          <div class="card-top">
-            <span class="card-index">02</span>
-            <h3>FitPower</h3>
-          </div>
-          <p>A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.</p>
-          <ul class="tags">
-            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://fitpower.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/fitpower" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://nile-ember-restaurant.onrender.com" target="_blank" rel="noopener"><img src="img/nile-ember.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the Nile and Ember restaurant home page"></a>
-          <div class="card-top">
-            <span class="card-index">03</span>
-            <h3>Nile &amp; Ember Restaurant</h3>
-          </div>
-          <p>A restaurant app: menu with search and dietary filters, pickup or delivery checkout, table reservations with per-slot seat capacity, an order tracking page and an admin dashboard. Cart prices are recomputed on the server.</p>
-          <ul class="tags">
-            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://nile-ember-restaurant.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/nile-ember-restaurant" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://os-store-lhde.onrender.com" target="_blank" rel="noopener"><img src="img/os-store.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the OS Store home page"></a>
-          <div class="card-top">
-            <span class="card-index">04</span>
-            <h3>OS Store</h3>
-          </div>
-          <p>An online store with text search, filters and pagination kept in the URL, server-priced carts with coupons, and a checkout that decrements stock atomically and rolls back when a line sells out. Reviews, order history and an admin dashboard.</p>
-          <ul class="tags">
-            <li>React</li><li>React Router</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://os-store-lhde.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/os-store" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://pulsechat-1neh.onrender.com" target="_blank" rel="noopener"><img src="img/pulsechat.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of PulseChat showing a live room with a typing indicator"></a>
-          <div class="card-top">
-            <span class="card-index">05</span>
-            <h3>PulseChat</h3>
-          </div>
-          <p>A real-time group chat over WebSockets: rooms, live messages, typing indicators, online status and unread badges, plus 1:1 peer-to-peer video calls over WebRTC. JWT login for both the API and the socket, admin roles, and a small chat bot.</p>
-          <ul class="tags">
-            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Socket.IO</li><li>WebSockets</li><li>WebRTC</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://pulsechat-1neh.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/pulsechat" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://bidwave-k4od.onrender.com" target="_blank" rel="noopener"><img src="img/bidwave.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the BidWave live auction board with countdowns and current bids"></a>
-          <div class="card-top">
-            <span class="card-index">06</span>
-            <h3>BidWave</h3>
-          </div>
-          <p>A live auction over WebSockets: countdowns, prices and the leading bidder update instantly for everyone. Simultaneous bids are settled by one atomic database update, a last-second bid extends the clock, and an admin dashboard runs the auctions.</p>
-          <ul class="tags">
-            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Socket.IO</li><li>WebSockets</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://bidwave-k4od.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/bidwave" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://codesync-995n.onrender.com" target="_blank" rel="noopener"><img src="img/codesync.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of CodeSync, a live collaborative code editor with shared output and chat"></a>
-          <div class="card-top">
-            <span class="card-index">07</span>
-            <h3>CodeSync</h3>
-          </div>
-          <p>A live collaborative code editor. Several people edit the same file at once with live cursors, and edits merge without conflicts using a Yjs CRDT over WebSockets. JavaScript and Python run in the browser and everyone sees the output.</p>
-          <ul class="tags">
-            <li>React</li><li>Node.js</li><li>WebSockets</li><li>Yjs (CRDT)</li><li>CodeMirror</li><li>WebAssembly</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://codesync-995n.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/codesync" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://documind-6tge.onrender.com" target="_blank" rel="noopener"><img src="img/documind.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of DocuMind answering questions about a PDF with page citations and a highlighted source"></a>
-          <div class="card-top">
-            <span class="card-index">08</span>
-            <h3>DocuMind</h3>
-          </div>
-          <p>Ask a PDF questions and get answers with page citations. In-browser embeddings find passages by meaning, blended with BM25 keyword search, and clicking a citation opens the page with the source text highlighted. Optional LLM mode.</p>
-          <ul class="tags">
-            <li>React</li><li>pdf.js</li><li>Transformers.js</li><li>BM25</li><li>Node.js</li><li>RAG</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://documind-6tge.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/documind" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://livewave-demo.onrender.com" target="_blank" rel="noopener"><img src="img/livewave.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the LiveWave home feed with live streams, viewer counts and the Go live button"></a>
-          <div class="card-top">
-            <span class="card-index">09</span>
-            <h3>LiveWave</h3>
-          </div>
-          <p>A TikTok-style live streaming app. A host goes live from the camera or a bundled demo clip, viewers join with a six-character room code, and video runs peer to peer over WebRTC while chat, animated gifts and the gift leaderboard go through Socket.IO. The stream ends with a summary of peak viewers, gifts and messages.</p>
-          <ul class="tags">
-            <li>Node.js</li><li>Express</li><li>Socket.IO</li><li>WebRTC</li><li>Vanilla JS</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://livewave-demo.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/livewave-demo" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://teamflow-rn81.onrender.com" target="_blank" rel="noopener"><img src="img/teamflow.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the TeamFlow dashboard with task counts, project progress and recent activity"></a>
-          <div class="card-top">
-            <span class="card-index">10</span>
-            <h3>TeamFlow</h3>
-          </div>
-          <p>A project and task manager: JWT login, project workspaces with members, a drag-and-drop kanban board, comments, an activity feed, filters and a dashboard of open, due and overdue tasks. The hosted demo runs on an in-memory database, so data resets when the server restarts.</p>
-          <ul class="tags">
-            <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://teamflow-rn81.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/teamflow" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://nurselink-lr57.onrender.com" target="_blank" rel="noopener"><img src="img/nurselink.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the NurseLink home page with services and the nurse catalogue"></a>
-          <div class="card-top">
-            <span class="card-index">11</span>
-            <h3>NurseLink</h3>
-          </div>
-          <p>A home nursing marketplace for Cairo. Patients book vetted nurses for home visits and track each visit live, nurses are matched by zone and rating, and an admin approves nurses and settles the 20% commission. Three roles, with role-based access checked on every endpoint.</p>
-          <ul class="tags">
-            <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>MongoDB</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://nurselink-lr57.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/nurselink" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://salesqa.onrender.com" target="_blank" rel="noopener"><img src="img/salesqa.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the SalesQA dashboard listing scored sales conversations"></a>
-          <div class="card-top">
-            <span class="card-index">12</span>
-            <h3>SalesQA</h3>
-          </div>
-          <p>An automation that scores sales conversations against six criteria out of 100, flags weak chats and sends a weekly quality report, with a live dashboard for conversations, staff ranking and reports. Four n8n workflows plus a rule-based Arabic evaluation engine, so it runs without any AI key.</p>
-          <ul class="tags">
-            <li>n8n</li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://salesqa.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/salesqa" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://feky-farm.onrender.com" target="_blank" rel="noopener"><img src="img/agricore-dashboard.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the AgriCore owner dashboard with farm totals, revenue and expenses"></a>
-          <div class="card-top">
-            <span class="card-index">13</span>
-            <h3>AgriCore — Farm Management System</h3>
-          </div>
-          <p>An Arabic RTL farm management system with separate logins and permissions for the farm owner and his agricultural engineers. Each farm has its own page: pesticides with dose and safety period, warehouse stock with low-stock alerts, purchases with invoice lines, payroll with attendance and advances, paid and unpaid invoices, photos and field visits. Reports run per section, per farm and across all farms and export to PDF, and every change lands in a read-only activity log.</p>
-          <ul class="tags">
-            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>jsPDF</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://feky-farm.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/feky-farm" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="card-shot" href="https://game-topup-store.onrender.com" target="_blank" rel="noopener"><img src="img/game-topup.jpg" width="1200" height="749" loading="lazy" alt="Screenshot of the شحنة store home page with game and app top-up cards"></a>
-          <div class="card-top">
-            <span class="card-index">14</span>
-            <h3>شحنة (Game Top-Up Store)</h3>
-          </div>
-          <p>A bilingual Arabic/English store for topping up games and apps: a catalogue with per-package prices, player-account validation at checkout, order tracking with automatic refunds when a top-up fails, and an admin dashboard for revenue, orders and products. Top-ups run through a mock provider that swaps for a real one in a single file.</p>
-          <ul class="tags">
-            <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://game-topup-store.onrender.com" target="_blank" rel="noopener">Live demo</a>
-            <a href="https://github.com/osamaatif33/game-topup-store" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-head">
+        <p class="sec-label">About</p>
+        <h2 class="h2">Computer science, then a lot of building.</h2>
+        <ul class="langs">
+          <li><strong>Arabic</strong><span>Native</span></li>
+          <li><strong>English</strong></li>
+        </ul>
       </div>
-      <p class="demo-note">The fourteen demos run on free hosting. The first visit can take up to a minute to wake.</p>
+      <div class="about-body">
+        <p>I graduated in Computer Science from the Obour Higher Institute of Management, Computers and Information Systems, then trained as a MERN stack developer: MongoDB, Express, React and Node.js.</p>
+        <p>I build full-stack apps end to end. That ranges from a gym platform with a plan generator and admin panel, a restaurant app and an online store with stock-safe checkout, to real-time work like a live chat with WebRTC video calls, a live auction and a TikTok-style streaming app. I have also built a collaborative code editor, a PDF question-answering assistant, a team task board, a home nursing marketplace, an automation that scores sales chats, and two Arabic-first apps, one for a poultry farm's money and one for game top-ups. Most recently a payment integration demo: Stripe Checkout, signed webhooks, refunds and an order state machine.</p>
+        <p>Outside development I work with IT systems and prompt engineering, and I pick up new tools quickly. I work in Arabic and English.</p>
+      </div>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
-
-  <section id="languages">
+  <section class="section" id="contact">
     <div class="wrap">
-      <p class="section-label">Languages</p>
-      <h2>Comfortable in two languages.</h2>
-      <ul class="langs">
-        <li><strong>Arabic</strong><span>Native</span></li>
-        <li><strong>English</strong></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="wrap"><hr class="rule"></div>
-
-  <section id="contact">
-    <div class="wrap">
-      <p class="section-label">Contact</p>
-      <h2>Get in touch</h2>
-      <ul class="contact-links">
-        <li>
-          <a href="mailto:osamaatif742@gmail.com">
-            <span>Email</span><span class="where">osamaatif742@gmail.com</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/osama-atif-6b4a85239" target="_blank" rel="noopener">
-            <span>LinkedIn</span><span class="where">in/osama-atif-6b4a85239</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/osamaatif33" target="_blank" rel="noopener">
-            <span>GitHub</span><span class="where">@osamaatif33</span>
-          </a>
-        </li>
-      </ul>
+      <div class="contact-card">
+        <div>
+          <p class="sec-label">Contact</p>
+          <h2 class="h2">Get in touch</h2>
+        </div>
+        <ul class="contact-links">
+          <li><a href="mailto:osamaatif742@gmail.com">
+            <span class="c-label">Email</span>
+            <span class="c-value">osamaatif742@gmail.com</span>
+            <span class="c-arrow" aria-hidden="true">&#8599;</span>
+          </a></li>
+          <li><a href="https://www.linkedin.com/in/osama-atif-6b4a85239" target="_blank" rel="noopener">
+            <span class="c-label">LinkedIn</span>
+            <span class="c-value">in/osama-atif-6b4a85239</span>
+            <span class="c-arrow" aria-hidden="true">&#8599;</span>
+          </a></li>
+          <li><a href="https://github.com/osamaatif33" target="_blank" rel="noopener">
+            <span class="c-label">GitHub</span>
+            <span class="c-value">@osamaatif33</span>
+            <span class="c-arrow" aria-hidden="true">&#8599;</span>
+          </a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap footer-inner">
     <span>© 2026 Osama Atef</span>
-    <span>Built with plain HTML and CSS.</span>
+    <span class="footer-note">Built with plain HTML and CSS.</span>
   </div>
 </footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = document.getElementById("nav");
+  var bar = document.getElementById("scrollBar");
+  var glow = document.getElementById("cursorGlow");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";
+    if (nav) nav.classList.toggle("scrolled", y > 24);
+    if (y < window.innerHeight * 0.45) links.forEach(function(a){ a.classList.remove("active"); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (!reduce) {
+    window.addEventListener("pointermove", function(e){
+      if (!glow || e.pointerType === "touch") return;
+      glow.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+      glow.style.opacity = "1";
+    }, { passive: true });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ io.observe(el); });
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = "#" + en.target.id;
+        links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === id); });
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    sections.forEach(function(s){ if (s) navIo.observe(s); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
 
 </body>
 </html>
