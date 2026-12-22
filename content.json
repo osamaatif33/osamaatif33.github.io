@@ -171,6 +171,30 @@
         "imagePhoneHeight": "844"
       },
       {
+        "title": "نمو (Numu) — nursery management platform",
+        "description": "A nursery platform in Arabic, built right to left: a public page each nursery can fill with its story, classes, hours and price, an owner dashboard for classes, children, staff and monthly fees, a teacher classroom for daily reports and photos, and a parent view. Families can register a child or message the nursery straight from the public page, and every request lands in the owner's inbox.",
+        "image": "img/numu.jpg",
+        "imageAlt": "The public nursery page with the nursery story, classes and opening hours",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "tags": [
+          "Arabic RTL",
+          "Firebase",
+          "PWA",
+          "Multi-tenant",
+          "Responsive"
+        ],
+        "liveUrl": "https://numu-demo.web.app/",
+        "imageTablet": "img/numu-tablet.jpg",
+        "imageTabletAlt": "A class page listing the children enrolled with their subscription status",
+        "imageTabletWidth": "834",
+        "imageTabletHeight": "1112",
+        "imagePhone": "img/numu-phone.jpg",
+        "imagePhoneAlt": "The owner dashboard with class, child and teacher counts and the plan usage",
+        "imagePhoneWidth": "390",
+        "imagePhoneHeight": "844"
+      },
+      {
         "title": "CodeSync",
         "description": "A live collaborative code editor. Several people edit the same file at once with live cursors, and edits merge without conflicts using a Yjs CRDT over WebSockets. JavaScript and Python run in the browser and everyone sees the output.",
         "image": "img/codesync.jpg",
