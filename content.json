@@ -28,7 +28,7 @@
       },
       {
         "label": "Download CV",
-        "href": "cv.pdf",
+        "href": "cv.pdf?v=4projects",
         "primary": false,
         "external": true
       },

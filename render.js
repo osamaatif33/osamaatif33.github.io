@@ -246,7 +246,7 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('      <a href="#contact">Contact</a>');
     out.push('    </nav>');
     out.push('    <div class="nav-cta">');
-    out.push('      <a class="btn btn-lime btn-sm" href="cv.pdf" target="_blank" rel="noopener">CV</a>');
+    out.push('      <a class="btn btn-lime btn-sm" href="cv.pdf?v=4projects" target="_blank" rel="noopener">CV</a>');
     out.push('    </div>');
     out.push('  </div>');
     out.push('</header>');
