@@ -650,7 +650,7 @@ a { color: inherit; text-decoration: none; }
 .dev-screen {
   position: relative;
   overflow: hidden;
-  background: #0a0c22;
+  background: linear-gradient(180deg, #141a3d 0%, #0b0e26 55%, #080a1e 100%);
   container-type: inline-size;
   container-name: screen;
 }
@@ -659,7 +659,7 @@ a { color: inherit; text-decoration: none; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(118deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .03) 18%, transparent 42%);
+  background: linear-gradient(118deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .05) 18%, transparent 44%);
   pointer-events: none;
   z-index: 3;
 }
@@ -717,7 +717,7 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 16 / 10;
   border: 0.85cqw solid #171a3f;
   border-radius: 1.1cqw 1.1cqw 0.3cqw 0.3cqw;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 40px 70px -40px rgba(0, 0, 0, .95), 0 0 60px -30px rgba(61, 102, 255, .8);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 40px 70px -40px rgba(0, 0, 0, .95), 0 0 60px -30px rgba(61, 102, 255, .8), inset 0 0 0 1px rgba(255, 255, 255, .18), inset 0 0 34px rgba(120, 160, 255, .12);
   transition: transform .6s var(--ease-out);
 }
 .dev-laptop .dev-screen::before {
@@ -762,7 +762,7 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 3 / 4;
   border: 1.05cqw solid #171a3f;
   border-radius: 1.5cqw;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 30px 50px -30px rgba(0, 0, 0, .95);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 30px 50px -30px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(255, 255, 255, .18), inset 0 0 30px rgba(120, 160, 255, .10);
   transition: transform .6s var(--ease-out);
 }
 
@@ -776,7 +776,7 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 9 / 19.5;
   border: 0.8cqw solid #171a3f;
   border-radius: 2.2cqw;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 26px 44px -24px rgba(0, 0, 0, .95);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 26px 44px -24px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(255, 255, 255, .18), inset 0 0 24px rgba(120, 160, 255, .10);
   transition: transform .6s var(--ease-out);
 }
 .dev-phone .dev-screen { aspect-ratio: 9 / 19.5; }
