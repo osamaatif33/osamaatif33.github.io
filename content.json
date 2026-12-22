@@ -174,7 +174,7 @@
         "title": "نمو (Numu) — nursery management platform",
         "description": "A nursery platform in Arabic, built right to left: a public page each nursery can fill with its story, classes, hours and price, an owner dashboard for classes, children, staff and monthly fees, a teacher classroom for daily reports and photos, and a parent view. Families can register a child or message the nursery straight from the public page, and every request lands in the owner's inbox.",
         "image": "img/numu.jpg",
-        "imageAlt": "The public nursery page with the nursery story, classes and opening hours",
+        "imageAlt": "The owner dashboard at desktop width: the nursery hero, class and child counts, the plan usage card and the children, team and latest requests lists",
         "imageWidth": "1440",
         "imageHeight": "900",
         "tags": [
@@ -190,7 +190,7 @@
         "imageTabletWidth": "834",
         "imageTabletHeight": "1112",
         "imagePhone": "img/numu-phone.jpg",
-        "imagePhoneAlt": "The owner dashboard with class, child and teacher counts and the plan usage",
+        "imagePhoneAlt": "The public nursery page on a phone, with the nursery story, opening hours and price and the register and message buttons",
         "imagePhoneWidth": "390",
         "imagePhoneHeight": "844"
       },
