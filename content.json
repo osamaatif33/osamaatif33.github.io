@@ -126,6 +126,26 @@
     "note": "The fourteen demos run on free hosting. The first visit can take up to a minute to wake.",
     "items": [
       {
+        "title": "Wasel — delivery system with four apps",
+        "description": "A delivery system for food, pharmacy and supermarket orders, built as four connected apps on one backend: a customer app that orders and follows the courier on a live map, a store panel that accepts and prepares orders, a courier app with job offers and route tracking, and an admin dashboard with commissions, revenue charts and store settlements. Orders move between all four panels in real time over Socket.IO, with one-click demo logins for each role.",
+        "image": "img/wasel.jpg",
+        "imageAlt": "The Wasel admin dashboard with revenue charts and store settlements",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "tags": [
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Socket.IO",
+          "Maps"
+        ],
+        "liveUrl": "https://wasel-delivery.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/wasel-delivery",
+        "imageTablet": "img/wasel-tablet.jpg",
+        "imagePhone": "img/wasel-phone.jpg"
+      },
+      {
         "title": "CodeSync",
         "description": "A live collaborative code editor. Several people edit the same file at once with live cursors, and edits merge without conflicts using a Yjs CRDT over WebSockets. JavaScript and Python run in the browser and everyone sees the output.",
         "image": "img/codesync.jpg",
