@@ -6,6 +6,8 @@
   else root.renderSite = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+var fs=require('fs'), nodePath=require('path');
+function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(nodePath.join(__dirname, src)).mtimeMs/1000); } catch (e) { return src; } }
 
   function esc(v) {
     return String(v == null ? '' : v)
@@ -143,20 +145,20 @@
     out.push('        <div class="stage"' + (acc ? ' style="--acc:' + attr(acc) + '"' : '') + '>');
     out.push('          <div class="dev dev-phone">');
     out.push('            <div class="dev-screen">');
-    out.push('              <img class="shot" src="' + attr(imgP) + '" alt="" loading="lazy" decoding="async" width="390" height="844">');
+    out.push('              <img class="shot" src="' + attr(assetVersion(imgP)) + '" alt="" loading="lazy" decoding="async" width="390" height="844">');
     out.push('            </div>');
     out.push('            <i class="dev-notch" aria-hidden="true"></i>');
     out.push('          </div>');
     out.push('          <div class="dev dev-laptop">');
     out.push('            <div class="dev-screen">');
     out.push('              <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><em>' + esc(host || 'localhost:3000') + '</em></span>');
-    out.push('              <img class="shot" src="' + attr(img) + '" alt="" loading="lazy" decoding="async" width="1440" height="900">');
+    out.push('              <img class="shot" src="' + attr(assetVersion(img)) + '" alt="" loading="lazy" decoding="async" width="1440" height="900">');
     out.push('            </div>');
     out.push('            <span class="dev-deck" aria-hidden="true"></span>');
     out.push('          </div>');
     out.push('          <div class="dev dev-tablet">');
     out.push('            <div class="dev-screen">');
-    out.push('              <img class="shot" src="' + attr(imgT) + '" alt="" loading="lazy" decoding="async" width="834" height="1112">');
+    out.push('              <img class="shot" src="' + attr(assetVersion(imgT)) + '" alt="" loading="lazy" decoding="async" width="834" height="1112">');
     out.push('            </div>');
     out.push('          </div>');
     out.push('        </div>');
