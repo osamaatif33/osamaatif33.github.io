@@ -759,7 +759,7 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 2%;
 }
 .dev-tablet .dev-screen {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   border: 1.05cqw solid #171a3f;
   border-radius: 1.5cqw;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 30px 50px -30px rgba(0, 0, 0, .95);
