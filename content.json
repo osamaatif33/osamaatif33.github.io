@@ -126,307 +126,6 @@
     "note": "The fourteen demos run on free hosting. The first visit can take up to a minute to wake.",
     "items": [
       {
-        "title": "PayFlow — payment gateway integration",
-        "description": "A storefront wired to a payment gateway end to end: hosted checkout, webhooks verified by signature, an order state machine that tolerates duplicate and out-of-order events, refunds, and a reconciliation path for when the browser comes back before the webhook. Runs on Stripe Checkout with test keys, or on a built-in sandbox gateway that accepts the Stripe test cards, so the live demo works for any visitor with no account.",
-        "image": "img/payflow.jpg",
-        "imageAlt": "Screenshot of the PayFlow demo shop",
-        "imageWidth": "1200",
-        "imageHeight": "750",
-        "tags": [
-          "Node.js",
-          "Express",
-          "MongoDB",
-          "Stripe Checkout",
-          "Webhooks"
-        ],
-        "liveUrl": "https://payflow-8785.onrender.com",
-        "codeUrl": "https://github.com/osamaatif33/payflow",
-        "imageTablet": "img/payflow-tablet.jpg",
-        "imagePhone": "img/payflow-phone.jpg",
-        "ui": {
-          "kind": "checkout",
-          "brand": "PayFlow",
-          "accent": "#7c6bff",
-          "bg": "#0b0b14",
-          "ink": "#ffffff",
-          "nav": [
-            "Shop",
-            "Orders"
-          ],
-          "title": "Order #4821",
-          "sub": "Paid with card",
-          "rows": [
-            [
-              "Espresso machine",
-              "$79.00"
-            ],
-            [
-              "Shipping",
-              "$0.00"
-            ]
-          ],
-          "total": "$79.00",
-          "cta": "Pay $79.00",
-          "badge": "SECURE"
-        }
-      },
-      {
-        "title": "FitPower",
-        "description": "A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.",
-        "image": "img/fitpower.jpg",
-        "imageAlt": "Screenshot of the FitPower home page",
-        "imageWidth": "1200",
-        "imageHeight": "749",
-        "tags": [
-          "React",
-          "React Router",
-          "Node.js",
-          "Express",
-          "MongoDB",
-          "JWT"
-        ],
-        "liveUrl": "https://fitpower.onrender.com",
-        "codeUrl": "https://github.com/osamaatif33/fitpower",
-        "imageTablet": "img/fitpower-tablet.jpg",
-        "imagePhone": "img/fitpower-phone.jpg",
-        "ui": {
-          "kind": "landing",
-          "brand": "FITPOWER",
-          "accent": "#ff5a1f",
-          "bg": "#0b0b0d",
-          "ink": "#ffffff",
-          "nav": [
-            "Programs",
-            "Nutrition",
-            "Coach"
-          ],
-          "title": "Train smarter.",
-          "sub": "A plan built from your own profile, not a template.",
-          "cta": "Start free",
-          "cards": [
-            [
-              "Exercise library",
-              "320 moves"
-            ],
-            [
-              "Nutrition",
-              "Macros"
-            ],
-            [
-              "AI plan",
-              "12 weeks"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "Nile & Ember Restaurant",
-        "description": "A restaurant app: menu with search and dietary filters, pickup or delivery checkout, table reservations with per-slot seat capacity, an order tracking page and an admin dashboard. Cart prices are recomputed on the server.",
-        "image": "img/nile-ember.jpg",
-        "imageAlt": "Screenshot of the Nile and Ember restaurant home page",
-        "imageWidth": "1200",
-        "imageHeight": "749",
-        "tags": [
-          "React",
-          "React Router",
-          "Node.js",
-          "Express",
-          "MongoDB",
-          "JWT"
-        ],
-        "liveUrl": "https://nile-ember-restaurant.onrender.com",
-        "codeUrl": "https://github.com/osamaatif33/nile-ember-restaurant",
-        "imageTablet": "img/nile-ember-tablet.jpg",
-        "imagePhone": "img/nile-ember-phone.jpg",
-        "ui": {
-          "kind": "landing",
-          "brand": "NILE & EMBER",
-          "accent": "#e0a45c",
-          "bg": "#120e0b",
-          "ink": "#fff6ec",
-          "nav": [
-            "Menu",
-            "Book",
-            "Visit"
-          ],
-          "title": "Charcoal, garlic and good bread.",
-          "sub": "Order for pickup, or book a table in two taps.",
-          "cta": "Order now",
-          "cards": [
-            [
-              "Grilled lamb",
-              "$18"
-            ],
-            [
-              "Smoked aubergine",
-              "$9"
-            ],
-            [
-              "Table for 4",
-              "19:30"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "OS Store",
-        "description": "An online store with text search, filters and pagination kept in the URL, server-priced carts with coupons, and a checkout that decrements stock atomically and rolls back when a line sells out. Reviews, order history and an admin dashboard.",
-        "image": "img/os-store.jpg",
-        "imageAlt": "Screenshot of the OS Store home page",
-        "imageWidth": "1200",
-        "imageHeight": "749",
-        "tags": [
-          "React",
-          "React Router",
-          "Node.js",
-          "Express",
-          "MongoDB",
-          "JWT"
-        ],
-        "liveUrl": "https://os-store-lhde.onrender.com",
-        "codeUrl": "https://github.com/osamaatif33/os-store",
-        "imageTablet": "img/os-store-tablet.jpg",
-        "imagePhone": "img/os-store-phone.jpg",
-        "ui": {
-          "kind": "store",
-          "brand": "OS STORE",
-          "accent": "#1f6f4a",
-          "bg": "#f7f5f0",
-          "ink": "#11160f",
-          "nav": [
-            "Shop",
-            "Deals"
-          ],
-          "title": "Good gear, honest prices",
-          "cta": "Add to cart",
-          "badge": "2",
-          "items": [
-            [
-              "Desk lamp",
-              "$34"
-            ],
-            [
-              "Chair",
-              "$189"
-            ],
-            [
-              "Keyboard",
-              "$72"
-            ],
-            [
-              "Notebook",
-              "$12"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "PulseChat",
-        "description": "A real-time group chat over WebSockets: rooms, live messages, typing indicators, online status and unread badges, plus 1:1 peer-to-peer video calls over WebRTC. JWT login for both the API and the socket, admin roles, and a small chat bot.",
-        "image": "img/pulsechat.jpg",
-        "imageAlt": "Screenshot of PulseChat showing a live room with a typing indicator",
-        "imageWidth": "1200",
-        "imageHeight": "749",
-        "tags": [
-          "React",
-          "Node.js",
-          "Express",
-          "MongoDB",
-          "Socket.IO",
-          "WebSockets",
-          "WebRTC",
-          "JWT"
-        ],
-        "liveUrl": "https://pulsechat-1neh.onrender.com",
-        "codeUrl": "https://github.com/osamaatif33/pulsechat",
-        "imageTablet": "img/pulsechat-tablet.jpg",
-        "imagePhone": "img/pulsechat-phone.jpg",
-        "ui": {
-          "kind": "chat",
-          "brand": "PulseChat",
-          "accent": "#4d7cff",
-          "bg": "#0e1020",
-          "ink": "#ffffff",
-          "nav": [
-            "Team"
-          ],
-          "title": "Design room",
-          "sub": "3 online",
-          "msgs": [
-            [
-              "them",
-              "Call is up, join when ready"
-            ],
-            [
-              "me",
-              "Two minutes"
-            ],
-            [
-              "them",
-              "Sharing the screen now"
-            ],
-            [
-              "me",
-              "Got it"
-            ]
-          ],
-          "placeholder": "Message the room"
-        }
-      },
-      {
-        "title": "BidWave",
-        "description": "A live auction over WebSockets: countdowns, prices and the leading bidder update instantly for everyone. Simultaneous bids are settled by one atomic database update, a last-second bid extends the clock, and an admin dashboard runs the auctions.",
-        "image": "img/bidwave.jpg",
-        "imageAlt": "Screenshot of the BidWave live auction board with countdowns and current bids",
-        "imageWidth": "1200",
-        "imageHeight": "749",
-        "tags": [
-          "React",
-          "Node.js",
-          "Express",
-          "MongoDB",
-          "Socket.IO",
-          "WebSockets",
-          "JWT"
-        ],
-        "liveUrl": "https://bidwave-k4od.onrender.com",
-        "codeUrl": "https://github.com/osamaatif33/bidwave",
-        "imageTablet": "img/bidwave-tablet.jpg",
-        "imagePhone": "img/bidwave-phone.jpg",
-        "ui": {
-          "kind": "store",
-          "brand": "BIDWAVE",
-          "accent": "#f5a524",
-          "bg": "#0f0d14",
-          "ink": "#ffffff",
-          "nav": [
-            "Live",
-            "My bids"
-          ],
-          "title": "Auction ends in 04:12",
-          "cta": "Place a bid",
-          "badge": "LIVE",
-          "items": [
-            [
-              "Vintage lens",
-              "$240"
-            ],
-            [
-              "Signed print",
-              "$95"
-            ],
-            [
-              "Camera body",
-              "$410"
-            ],
-            [
-              "Tripod",
-              "$38"
-            ]
-          ]
-        }
-      },
-      {
         "title": "CodeSync",
         "description": "A live collaborative code editor. Several people edit the same file at once with live cursors, and edits merge without conflicts using a Yjs CRDT over WebSockets. JavaScript and Python run in the browser and everyone sees the output.",
         "image": "img/codesync.jpg",
@@ -603,6 +302,206 @@
         }
       },
       {
+        "title": "PayFlow — payment gateway integration",
+        "description": "A storefront wired to a payment gateway end to end: hosted checkout, webhooks verified by signature, an order state machine that tolerates duplicate and out-of-order events, refunds, and a reconciliation path for when the browser comes back before the webhook. Runs on Stripe Checkout with test keys, or on a built-in sandbox gateway that accepts the Stripe test cards, so the live demo works for any visitor with no account.",
+        "image": "img/payflow.jpg",
+        "imageAlt": "Screenshot of the PayFlow demo shop",
+        "imageWidth": "1200",
+        "imageHeight": "750",
+        "tags": [
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Stripe Checkout",
+          "Webhooks"
+        ],
+        "liveUrl": "https://payflow-8785.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/payflow",
+        "imageTablet": "img/payflow-tablet.jpg",
+        "imagePhone": "img/payflow-phone.jpg",
+        "ui": {
+          "kind": "checkout",
+          "brand": "PayFlow",
+          "accent": "#7c6bff",
+          "bg": "#0b0b14",
+          "ink": "#ffffff",
+          "nav": [
+            "Shop",
+            "Orders"
+          ],
+          "title": "Order #4821",
+          "sub": "Paid with card",
+          "rows": [
+            [
+              "Espresso machine",
+              "$79.00"
+            ],
+            [
+              "Shipping",
+              "$0.00"
+            ]
+          ],
+          "total": "$79.00",
+          "cta": "Pay $79.00",
+          "badge": "SECURE"
+        }
+      },
+      {
+        "title": "PulseChat",
+        "description": "A real-time group chat over WebSockets: rooms, live messages, typing indicators, online status and unread badges, plus 1:1 peer-to-peer video calls over WebRTC. JWT login for both the API and the socket, admin roles, and a small chat bot.",
+        "image": "img/pulsechat.jpg",
+        "imageAlt": "Screenshot of PulseChat showing a live room with a typing indicator",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Socket.IO",
+          "WebSockets",
+          "WebRTC",
+          "JWT"
+        ],
+        "liveUrl": "https://pulsechat-1neh.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/pulsechat",
+        "imageTablet": "img/pulsechat-tablet.jpg",
+        "imagePhone": "img/pulsechat-phone.jpg",
+        "ui": {
+          "kind": "chat",
+          "brand": "PulseChat",
+          "accent": "#4d7cff",
+          "bg": "#0e1020",
+          "ink": "#ffffff",
+          "nav": [
+            "Team"
+          ],
+          "title": "Design room",
+          "sub": "3 online",
+          "msgs": [
+            [
+              "them",
+              "Call is up, join when ready"
+            ],
+            [
+              "me",
+              "Two minutes"
+            ],
+            [
+              "them",
+              "Sharing the screen now"
+            ],
+            [
+              "me",
+              "Got it"
+            ]
+          ],
+          "placeholder": "Message the room"
+        }
+      },
+      {
+        "title": "BidWave",
+        "description": "A live auction over WebSockets: countdowns, prices and the leading bidder update instantly for everyone. Simultaneous bids are settled by one atomic database update, a last-second bid extends the clock, and an admin dashboard runs the auctions.",
+        "image": "img/bidwave.jpg",
+        "imageAlt": "Screenshot of the BidWave live auction board with countdowns and current bids",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Socket.IO",
+          "WebSockets",
+          "JWT"
+        ],
+        "liveUrl": "https://bidwave-k4od.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/bidwave",
+        "imageTablet": "img/bidwave-tablet.jpg",
+        "imagePhone": "img/bidwave-phone.jpg",
+        "ui": {
+          "kind": "store",
+          "brand": "BIDWAVE",
+          "accent": "#f5a524",
+          "bg": "#0f0d14",
+          "ink": "#ffffff",
+          "nav": [
+            "Live",
+            "My bids"
+          ],
+          "title": "Auction ends in 04:12",
+          "cta": "Place a bid",
+          "badge": "LIVE",
+          "items": [
+            [
+              "Vintage lens",
+              "$240"
+            ],
+            [
+              "Signed print",
+              "$95"
+            ],
+            [
+              "Camera body",
+              "$410"
+            ],
+            [
+              "Tripod",
+              "$38"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "NurseLink",
+        "description": "A home nursing marketplace for Cairo. Patients book vetted nurses for home visits and track each visit live, nurses are matched by zone and rating, and an admin approves nurses and settles the 20% commission. Three roles, with role-based access checked on every endpoint.",
+        "image": "img/nurselink.jpg",
+        "imageAlt": "Screenshot of the NurseLink home page with services and the nurse catalogue",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Socket.IO",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://nurselink-lr57.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/nurselink",
+        "imageTablet": "img/nurselink-tablet.jpg",
+        "imagePhone": "img/nurselink-phone.jpg",
+        "ui": {
+          "kind": "landing",
+          "brand": "NURSE LINK",
+          "accent": "#10b981",
+          "bg": "#f4fbf8",
+          "ink": "#0c2a20",
+          "nav": [
+            "Nurses",
+            "Bookings"
+          ],
+          "title": "A vetted nurse at your door.",
+          "sub": "Verified, rated, and booked in minutes.",
+          "cta": "Book a visit",
+          "cards": [
+            [
+              "Home visit",
+              "from 250 EGP"
+            ],
+            [
+              "Post-op care",
+              "same day"
+            ],
+            [
+              "Elderly care",
+              "weekly"
+            ]
+          ]
+        }
+      },
+      {
         "title": "TeamFlow",
         "description": "A project and task manager: JWT login, project workspaces with members, a drag-and-drop kanban board, comments, an activity feed, filters and a dashboard of open, due and overdue tasks. The hosted demo runs on an in-memory database, so data resets when the server restarts.",
         "image": "img/teamflow.jpg",
@@ -659,55 +558,6 @@
             [
               "Done",
               4
-            ]
-          ]
-        }
-      },
-      {
-        "title": "NurseLink",
-        "description": "A home nursing marketplace for Cairo. Patients book vetted nurses for home visits and track each visit live, nurses are matched by zone and rating, and an admin approves nurses and settles the 20% commission. Three roles, with role-based access checked on every endpoint.",
-        "image": "img/nurselink.jpg",
-        "imageAlt": "Screenshot of the NurseLink home page with services and the nurse catalogue",
-        "imageWidth": "1200",
-        "imageHeight": "749",
-        "tags": [
-          "React",
-          "Tailwind CSS",
-          "Node.js",
-          "Express",
-          "Socket.IO",
-          "MongoDB",
-          "JWT"
-        ],
-        "liveUrl": "https://nurselink-lr57.onrender.com",
-        "codeUrl": "https://github.com/osamaatif33/nurselink",
-        "imageTablet": "img/nurselink-tablet.jpg",
-        "imagePhone": "img/nurselink-phone.jpg",
-        "ui": {
-          "kind": "landing",
-          "brand": "NURSE LINK",
-          "accent": "#10b981",
-          "bg": "#f4fbf8",
-          "ink": "#0c2a20",
-          "nav": [
-            "Nurses",
-            "Bookings"
-          ],
-          "title": "A vetted nurse at your door.",
-          "sub": "Verified, rated, and booked in minutes.",
-          "cta": "Book a visit",
-          "cards": [
-            [
-              "Home visit",
-              "from 250 EGP"
-            ],
-            [
-              "Post-op care",
-              "same day"
-            ],
-            [
-              "Elderly care",
-              "weekly"
             ]
           ]
         }
@@ -834,6 +684,58 @@
         }
       },
       {
+        "title": "OS Store",
+        "description": "An online store with text search, filters and pagination kept in the URL, server-priced carts with coupons, and a checkout that decrements stock atomically and rolls back when a line sells out. Reviews, order history and an admin dashboard.",
+        "image": "img/os-store.jpg",
+        "imageAlt": "Screenshot of the OS Store home page",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "React Router",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://os-store-lhde.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/os-store",
+        "imageTablet": "img/os-store-tablet.jpg",
+        "imagePhone": "img/os-store-phone.jpg",
+        "ui": {
+          "kind": "store",
+          "brand": "OS STORE",
+          "accent": "#1f6f4a",
+          "bg": "#f7f5f0",
+          "ink": "#11160f",
+          "nav": [
+            "Shop",
+            "Deals"
+          ],
+          "title": "Good gear, honest prices",
+          "cta": "Add to cart",
+          "badge": "2",
+          "items": [
+            [
+              "Desk lamp",
+              "$34"
+            ],
+            [
+              "Chair",
+              "$189"
+            ],
+            [
+              "Keyboard",
+              "$72"
+            ],
+            [
+              "Notebook",
+              "$12"
+            ]
+          ]
+        }
+      },
+      {
         "title": "شحنة (Game Top-Up Store)",
         "description": "A bilingual Arabic/English store for topping up games and apps: a catalogue with per-package prices, player-account validation at checkout, order tracking with automatic refunds when a top-up fails, and an admin dashboard for revenue, orders and products. Top-ups run through a mock provider that swaps for a real one in a single file.",
         "image": "img/game-topup.jpg",
@@ -881,6 +783,104 @@
             [
               "Roblox",
               "80 EGP"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Nile & Ember Restaurant",
+        "description": "A restaurant app: menu with search and dietary filters, pickup or delivery checkout, table reservations with per-slot seat capacity, an order tracking page and an admin dashboard. Cart prices are recomputed on the server.",
+        "image": "img/nile-ember.jpg",
+        "imageAlt": "Screenshot of the Nile and Ember restaurant home page",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "React Router",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://nile-ember-restaurant.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/nile-ember-restaurant",
+        "imageTablet": "img/nile-ember-tablet.jpg",
+        "imagePhone": "img/nile-ember-phone.jpg",
+        "ui": {
+          "kind": "landing",
+          "brand": "NILE & EMBER",
+          "accent": "#e0a45c",
+          "bg": "#120e0b",
+          "ink": "#fff6ec",
+          "nav": [
+            "Menu",
+            "Book",
+            "Visit"
+          ],
+          "title": "Charcoal, garlic and good bread.",
+          "sub": "Order for pickup, or book a table in two taps.",
+          "cta": "Order now",
+          "cards": [
+            [
+              "Grilled lamb",
+              "$18"
+            ],
+            [
+              "Smoked aubergine",
+              "$9"
+            ],
+            [
+              "Table for 4",
+              "19:30"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "FitPower",
+        "description": "A gym platform with an exercise library by muscle group, nutrition pages and a plan generator built from the user's profile. Login and admin roles, a nearby-gyms map, and an admin panel for exercises, foods and gyms.",
+        "image": "img/fitpower.jpg",
+        "imageAlt": "Screenshot of the FitPower home page",
+        "imageWidth": "1200",
+        "imageHeight": "749",
+        "tags": [
+          "React",
+          "React Router",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT"
+        ],
+        "liveUrl": "https://fitpower.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/fitpower",
+        "imageTablet": "img/fitpower-tablet.jpg",
+        "imagePhone": "img/fitpower-phone.jpg",
+        "ui": {
+          "kind": "landing",
+          "brand": "FITPOWER",
+          "accent": "#ff5a1f",
+          "bg": "#0b0b0d",
+          "ink": "#ffffff",
+          "nav": [
+            "Programs",
+            "Nutrition",
+            "Coach"
+          ],
+          "title": "Train smarter.",
+          "sub": "A plan built from your own profile, not a template.",
+          "cta": "Start free",
+          "cards": [
+            [
+              "Exercise library",
+              "320 moves"
+            ],
+            [
+              "Nutrition",
+              "Macros"
+            ],
+            [
+              "AI plan",
+              "12 weeks"
             ]
           ]
         }
