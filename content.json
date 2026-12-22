@@ -146,6 +146,31 @@
         "imagePhone": "img/wasel-phone.jpg"
       },
       {
+        "title": "Karim Ezz — brand identity portfolio",
+        "description": "A portfolio site built for a brand identity designer and art director: a bilingual English and Arabic interface, a full-bleed portrait-led hero, case studies for each brand he worked on, a services and expertise section, partner logos and a contact flow with WhatsApp and call links. Every section is art-directed in his own dark red and gold palette rather than a template, and the whole page runs on plain HTML, CSS and JavaScript with no build step.",
+        "image": "img/km-laptop.jpg",
+        "imageAlt": "The Karim Ezz portfolio homepage with the portrait and headline",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "tags": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Bilingual EN/AR",
+          "Art direction",
+          "Responsive"
+        ],
+        "liveUrl": "https://osamaatif33.github.io/studio-portfolio-demo/",
+        "imageTablet": "img/km-tablet.jpg",
+        "imageTabletAlt": "The about section with experience figures and client logos on tablet",
+        "imageTabletWidth": "834",
+        "imageTabletHeight": "1112",
+        "imagePhone": "img/km-phone.jpg",
+        "imagePhoneAlt": "Selected clients and partners on the mobile layout",
+        "imagePhoneWidth": "390",
+        "imagePhoneHeight": "844"
+      },
+      {
         "title": "CodeSync",
         "description": "A live collaborative code editor. Several people edit the same file at once with live cursors, and edits merge without conflicts using a Yjs CRDT over WebSockets. JavaScript and Python run in the browser and everyone sees the output.",
         "image": "img/codesync.jpg",
