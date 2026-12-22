@@ -29,30 +29,130 @@
     return '<a href="' + attr(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
   }
 
-  /* device mockup: laptop, tablet and phone sharing one project screenshot */
+  /* a designed interface for one project, drawn in that project's own colours.
+     The same markup is used in all three frames; the CSS adapts it by container width,
+     so the phone shows a complete, deliberate screen rather than a crop. */
+  function screen(u) {
+    u = u || {};
+    var kind = txt(u.kind) || 'landing';
+    var style = ' style="--a:' + attr(u.accent || '#1540fe') + ';--bg:' + attr(u.bg || '#05061a') + ';--ink:' + attr(u.ink || '#ffffff') + '"';
+    var out = [];
+    var nav = '';
+    var i;
+    if (u.nav && u.nav.length) {
+      var nv = [];
+      for (i = 0; i < u.nav.length; i++) nv.push('<span>' + esc(u.nav[i]) + '</span>');
+      nav = nv.join('');
+    }
+    out.push('<div class="ui k-' + attr(kind) + '"' + style + '>');
+
+    if (kind === 'landing') {
+      out.push('  <div class="ui-bar"><b>' + esc(u.brand) + '</b><nav>' + nav + '</nav></div>');
+      out.push('  <div class="ui-hero"><h4>' + esc(u.title) + '</h4><p>' + esc(u.sub || '') + '</p><span class="ui-btn">' + esc(u.cta || 'Open') + '</span></div>');
+      out.push('  <div class="ui-cards">');
+      var cards = u.cards || [];
+      for (i = 0; i < cards.length; i++) {
+        out.push('    <div><i></i><b>' + esc(cards[i][0]) + '</b><span>' + esc(cards[i][1] || '') + '</span></div>');
+      }
+      out.push('  </div>');
+    } else if (kind === 'dashboard') {
+      out.push('  <div class="ui-side"><b>' + esc(u.brand) + '</b><nav>' + nav + '</nav></div>');
+      out.push('  <div class="ui-main">');
+      out.push('    <div class="ui-top"><h4>' + esc(u.title) + '</h4><span class="ui-live"><i></i>live</span></div>');
+      out.push('    <div class="ui-kpis">');
+      var kpis = u.kpis || [];
+      for (i = 0; i < kpis.length; i++) {
+        out.push('      <div><b>' + esc(kpis[i][0]) + '</b><span>' + esc(kpis[i][1] || '') + '</span></div>');
+      }
+      out.push('    </div>');
+      out.push('    <div class="ui-bars">');
+      var cols = u.cols || [];
+      for (i = 0; i < cols.length; i++) {
+        var h = Math.min(100, Math.max(18, (Number(cols[i][1]) || 3) * 13));
+        out.push('      <div><i style="--h:' + h + '%"></i><b>' + esc(cols[i][0]) + '</b></div>');
+      }
+      out.push('    </div>');
+      out.push('  </div>');
+    } else if (kind === 'store') {
+      out.push('  <div class="ui-bar"><b>' + esc(u.brand) + '</b><nav>' + nav + '</nav><span class="ui-badge">' + esc(u.badge || '2') + '</span></div>');
+      out.push('  <h4 class="ui-title">' + esc(u.title) + '</h4>');
+      out.push('  <div class="ui-grid">');
+      var items = u.items || [];
+      for (i = 0; i < items.length; i++) {
+        out.push('    <div class="p"><i></i><b>' + esc(items[i][0]) + '</b><span>' + esc(items[i][1] || '') + '</span></div>');
+      }
+      out.push('  </div>');
+      out.push('  <span class="ui-btn wide">' + esc(u.cta || 'Shop') + '</span>');
+    } else if (kind === 'chat') {
+      out.push('  <div class="ui-bar"><b>' + esc(u.brand) + '</b><span class="ui-live"><i></i>' + esc(u.sub || 'live') + '</span></div>');
+      out.push('  <h4 class="ui-title small">' + esc(u.title) + '</h4>');
+      out.push('  <div class="ui-thread">');
+      var msgs = u.msgs || [];
+      for (i = 0; i < msgs.length; i++) {
+        out.push('    <p class="' + (msgs[i][0] === 'me' ? 'me' : 'them') + '">' + esc(msgs[i][1]) + '</p>');
+      }
+      out.push('  </div>');
+      out.push('  <div class="ui-compose"><span>' + esc(u.placeholder || 'Message') + '</span><i></i></div>');
+    } else if (kind === 'checkout') {
+      out.push('  <div class="ui-bar"><b>' + esc(u.brand) + '</b><span class="ui-badge quiet">' + esc(u.badge || 'SECURE') + '</span></div>');
+      out.push('  <div class="ui-body">');
+      out.push('  <h4 class="ui-title">' + esc(u.title) + '</h4>');
+      out.push('  <div class="ui-rows">');
+      var rows = u.rows || [];
+      for (i = 0; i < rows.length; i++) {
+        out.push('    <div><span>' + esc(rows[i][0]) + '</span><b>' + esc(rows[i][1] || '') + '</b></div>');
+      }
+      out.push('    <div class="total"><span>Total</span><b>' + esc(u.total || '') + '</b></div>');
+      out.push('  </div>');
+      out.push('  <div class="ui-card"><i></i><span>&#8226;&#8226;&#8226;&#8226; 4242</span><b>VISA</b></div>');
+      out.push('  <div class="ui-note"><span>' + esc(u.note || 'Delivery in 2-3 days') + '</span><span class="ghost">Add promo code</span></div>');
+      out.push('  </div>');
+      out.push('  <div class="ui-brands"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><em>256-bit SSL</em></div>');
+      out.push('  <span class="ui-btn wide">' + esc(u.cta || 'Pay') + '</span>');
+    } else {
+      out.push('  <div class="ui-bar"><b>' + esc(u.brand) + '</b><nav>' + nav + '</nav><span class="ui-live"><i></i>live</span></div>');
+      out.push('  <div class="ui-editor-body">');
+      out.push('    <div class="ui-files"><span class="on">' + esc(u.title) + '</span><span>utils.js</span><span>server.js</span><span>readme.md</span></div>');
+      out.push('    <div class="ui-editor-main">');
+      out.push('      <div class="ui-tabs"><span class="on">' + esc(u.title) + '</span><span>' + esc(u.sub || '') + '</span></div>');
+      out.push('      <div class="ui-code">');
+      var code = u.code || [];
+      for (i = 0; i < code.length; i++) {
+        out.push('        <div><em>' + (i + 1) + '</em><code><b>' + esc(code[i][0]) + '</b>' + esc(code[i][1] || '') + '</code></div>');
+      }
+      out.push('      </div>');
+      out.push('      <div class="ui-term"><i></i><span>' + esc(u.term || 'running on :3000') + '</span><b>' + esc(u.cta || 'Run') + '</b></div>');
+      out.push('    </div>');
+      out.push('  </div>');
+    }
+
+    out.push('  <span class="ui-glow"></span>');
+    out.push('</div>');
+    return out.join('\n');
+  }
+
+  /* device mockup: phone, laptop (centre), tablet */
   function stage(p) {
-    var shot = p.image || '';
-    var alt = p.imageAlt || ('Screenshot of ' + (p.title || 'the project'));
-    var phoneShot = p.imagePhone || shot;
-    var tabletShot = p.imageTablet || shot;
+    var ui = p.ui || {};
+    var label = p.title || 'the project';
     var out = [];
     out.push('        <div class="stage">');
+    out.push('          <div class="dev dev-phone">');
+    out.push('            <div class="dev-screen" role="img" aria-label="' + attr('Designed interface of ' + label + ' on a phone') + '">');
+    out.push(screen(ui));
+    out.push('            </div>');
+    out.push('            <i class="dev-notch" aria-hidden="true"></i>');
+    out.push('          </div>');
     out.push('          <div class="dev dev-laptop">');
-    out.push('            <div class="dev-screen">' + (shot
-      ? '<img src="' + attr(shot) + '" loading="lazy" decoding="async" alt="' + attr(alt + ' on a laptop') + '">'
-      : '<span class="dev-empty"></span>') + '</div>');
+    out.push('            <div class="dev-screen" role="img" aria-label="' + attr('Designed interface of ' + label + ' on a laptop') + '">');
+    out.push(screen(ui));
+    out.push('            </div>');
     out.push('            <span class="dev-deck" aria-hidden="true"></span>');
     out.push('          </div>');
     out.push('          <div class="dev dev-tablet">');
-    out.push('            <div class="dev-screen">' + (tabletShot
-      ? '<img src="' + attr(tabletShot) + '" loading="lazy" decoding="async" alt="' + attr(alt + ' on a tablet') + '">'
-      : '<span class="dev-empty"></span>') + '</div>');
-    out.push('          </div>');
-    out.push('          <div class="dev dev-phone">');
-    out.push('            <div class="dev-screen">' + (phoneShot
-      ? '<img src="' + attr(phoneShot) + '" loading="lazy" decoding="async" alt="' + attr(alt + ' on a phone') + '">'
-      : '<span class="dev-empty"></span>') + '</div>');
-    out.push('            <i class="dev-notch" aria-hidden="true"></i>');
+    out.push('            <div class="dev-screen" role="img" aria-label="' + attr('Designed interface of ' + label + ' on a tablet') + '">');
+    out.push(screen(ui));
+    out.push('            </div>');
     out.push('          </div>');
     out.push('        </div>');
     return out.join('\n');
@@ -142,10 +242,7 @@
     out.push('    <div class="wrap hero-grid">');
     out.push('      <div class="hero-copy">');
     if (hero.eyebrow) out.push('        <p class="eyebrow"><i aria-hidden="true"></i>' + esc(hero.eyebrow) + '</p>');
-    out.push('        <h1 class="hero-name">');
-    out.push('          <span class="line"><span>' + esc(nameFirst) + '</span></span>');
-    if (nameRest) out.push('          <span class="line"><span class="grad">' + esc(nameRest) + '</span></span>');
-    out.push('        </h1>');
+    out.push('        <h1 class="hero-name"><span class="line"><span>' + esc(nameFirst) + '</span>' + (nameRest ? ' <span class="grad">' + esc(nameRest) + '</span>' : '') + '</span></h1>');
     if (hero.lede) out.push('        <p class="lede">' + esc(hero.lede) + '</p>');
     var buttons = hero.buttons || [];
     if (buttons.length) {
@@ -167,21 +264,23 @@
       out.push('          <img class="portrait" src="' + attr(hero.portrait) + '" width="400" height="400" alt="' + attr(hero.portraitAlt || '') + '" decoding="async">');
       out.push('        </div>');
     }
+    out.push('      </div>');
+    out.push('    </div>');
     var facts = c.facts || [];
     if (facts.length) {
-      out.push('        <aside class="fact-panel" aria-label="At a glance">');
-      out.push('          <p class="fact-title">At a glance</p>');
-      out.push('          <dl>');
+      out.push('    <div class="wrap">');
+      out.push('      <aside class="fact-panel" aria-label="At a glance">');
+      out.push('        <p class="fact-title">At a glance</p>');
+      out.push('        <dl>');
       for (i = 0; i < facts.length; i++) {
         var f = facts[i] || {};
         if (!f.label) continue;
-        out.push('            <div><dt>' + esc(f.label) + '</dt><dd>' + nl2br(f.value) + '</dd></div>');
+        out.push('          <div><dt>' + esc(f.label) + '</dt><dd>' + nl2br(f.value) + '</dd></div>');
       }
-      out.push('          </dl>');
-      out.push('        </aside>');
+      out.push('        </dl>');
+      out.push('      </aside>');
+      out.push('    </div>');
     }
-    out.push('      </div>');
-    out.push('    </div>');
     out.push('    <div class="marquee" aria-hidden="true">');
     out.push('      <div class="marquee-track">');
     var strip = [];
