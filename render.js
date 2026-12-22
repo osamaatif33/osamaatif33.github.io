@@ -133,30 +133,36 @@
 
   /* device mockup: phone, laptop (centre), tablet */
   function stage(p) {
-    var ui = p.ui || {};
     var label = p.title || 'the project';
+    var img = p.image || '';
+    var imgT = p.imageTablet || img;
+    var imgP = p.imagePhone || img;
+    var host = String(p.liveUrl || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
     var out = [];
-    out.push('        <div class="stage">');
+    var acc = (p.ui && p.ui.a) || '';
+    out.push('        <div class="stage"' + (acc ? ' style="--acc:' + attr(acc) + '"' : '') + '>');
     out.push('          <div class="dev dev-phone">');
-    out.push('            <div class="dev-screen" role="img" aria-label="' + attr('Designed interface of ' + label + ' on a phone') + '">');
-    out.push(screen(ui));
+    out.push('            <div class="dev-screen">');
+    out.push('              <img class="shot" src="' + attr(imgP) + '" alt="" loading="lazy" decoding="async" width="1200" height="749">');
     out.push('            </div>');
     out.push('            <i class="dev-notch" aria-hidden="true"></i>');
     out.push('          </div>');
     out.push('          <div class="dev dev-laptop">');
-    out.push('            <div class="dev-screen" role="img" aria-label="' + attr('Designed interface of ' + label + ' on a laptop') + '">');
-    out.push(screen(ui));
+    out.push('            <div class="dev-screen">');
+    out.push('              <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><em>' + esc(host || 'localhost:3000') + '</em></span>');
+    out.push('              <img class="shot" src="' + attr(img) + '" alt="" loading="lazy" decoding="async" width="1200" height="749">');
     out.push('            </div>');
     out.push('            <span class="dev-deck" aria-hidden="true"></span>');
     out.push('          </div>');
     out.push('          <div class="dev dev-tablet">');
-    out.push('            <div class="dev-screen" role="img" aria-label="' + attr('Designed interface of ' + label + ' on a tablet') + '">');
-    out.push(screen(ui));
+    out.push('            <div class="dev-screen">');
+    out.push('              <img class="shot" src="' + attr(imgT) + '" alt="" loading="lazy" decoding="async" width="1200" height="749">');
     out.push('            </div>');
     out.push('          </div>');
     out.push('        </div>');
     return out.join('\n');
   }
+
 
   function renderSite(c) {
     c = c || {};
@@ -223,6 +229,7 @@
     out.push('    <a class="brand" href="#top">');
     out.push('      <span class="brand-dot" aria-hidden="true"></span>');
     out.push('      <span class="brand-word">' + esc(site.markFirst) + ' <em>' + esc(site.markLast) + '</em></span>');
+    out.push('      <span class="brand-mark" aria-hidden="true">OA</span>');
     out.push('    </a>');
     out.push('    <nav class="nav-links" aria-label="Sections">');
     out.push('      <a href="#work">Work</a>');
