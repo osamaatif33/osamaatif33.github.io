@@ -205,7 +205,14 @@
     out.push('<meta property="og:description" content="' + attr(site.ogDescription || site.description) + '">');
     out.push('<meta property="og:type" content="website">');
     out.push('<meta name="theme-color" content="#05061a">');
-    out.push('<link rel="icon" href="' + attr(site.favicon) + '">');
+    out.push('<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">');
+    out.push('<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">');
+    out.push('<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">');
+    out.push('<meta property="og:image" content="https://osamaatif33.github.io/img/og.png">');
+    out.push('<meta property="og:image:width" content="1200">');
+    out.push('<meta property="og:image:height" content="630">');
+    out.push('<meta name="twitter:card" content="summary_large_image">');
+    out.push('<meta name="twitter:image" content="https://osamaatif33.github.io/img/og.png">');
     out.push('<link rel="stylesheet" href="fonts/fonts.css">');
     out.push('<link rel="stylesheet" href="styles.css">');
     out.push('<noscript><style>.reveal{opacity:1;transform:none}.hero-name .line>span{transform:none}</style></noscript>');
@@ -227,9 +234,8 @@
     out.push('<header class="nav" id="nav">');
     out.push('  <div class="nav-inner">');
     out.push('    <a class="brand" href="#top">');
-    out.push('      <span class="brand-dot" aria-hidden="true"></span>');
+    out.push('      <img class="brand-logo" src="img/mark.png" srcset="img/mark.png 1x, img/mark@2x.png 2x" alt="" width="34" height="34" decoding="async">');
     out.push('      <span class="brand-word">' + esc(site.markFirst) + ' <em>' + esc(site.markLast) + '</em></span>');
-    out.push('      <span class="brand-mark" aria-hidden="true">OA</span>');
     out.push('    </a>');
     out.push('    <nav class="nav-links" aria-label="Sections">');
     out.push('      <a href="#work">Work</a>');
@@ -442,7 +448,7 @@
     out.push('');
     out.push('<footer>');
     out.push('  <div class="wrap footer-inner">');
-    out.push('    <span>' + esc(footer.copyright) + '</span>');
+    out.push('    <span class="footer-brand"><img src="img/mark.png" alt="" width="26" height="26" loading="lazy" decoding="async">' + esc(footer.copyright) + '</span>');
     out.push('    <span class="footer-note">' + esc(footer.note) + '</span>');
     out.push('  </div>');
     out.push('</footer>');
