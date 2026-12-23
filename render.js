@@ -216,7 +216,7 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('<meta name="twitter:card" content="summary_large_image">');
     out.push('<meta name="twitter:image" content="https://osamaatif33.github.io/img/og.png">');
     out.push('<link rel="stylesheet" href="fonts/fonts.css">');
-    out.push('<link rel="stylesheet" href="styles.css">');
+    out.push('<link rel="stylesheet" href="styles.css?v=hero2">');
     out.push('<noscript><style>.reveal{opacity:1;transform:none}.hero-name .line>span{transform:none}</style></noscript>');
     out.push('</head>');
     out.push('<body>');
