@@ -216,7 +216,7 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('<meta name="twitter:card" content="summary_large_image">');
     out.push('<meta name="twitter:image" content="https://osamaatif33.github.io/img/og.png">');
     out.push('<link rel="stylesheet" href="fonts/fonts.css">');
-    out.push('<link rel="stylesheet" href="styles.css?v=hero4">');
+    out.push('<link rel="stylesheet" href="styles.css?v=hero5">');
     out.push('<noscript><style>.reveal{opacity:1;transform:none}.hero-name .line>span{transform:none}</style></noscript>');
     out.push('</head>');
     out.push('<body>');
@@ -254,33 +254,33 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('<main id="top">');
     out.push('');
     out.push('  <section class="hero">');
-    out.push('    <div class="wrap hero-stack">');
-    if (hero.eyebrow) out.push('      <p class="eyebrow"><i aria-hidden="true"></i>' + esc(hero.eyebrow) + '</p>');
-    out.push('    </div>');
-    if (hero.portrait) {
-      var portraitSrc = hero.portrait + (hero.portrait.indexOf('?') < 0 ? '?v=2' : '');
-      out.push('    <div class="hero-photo">');
-      out.push('      <div class="portrait-frame">');
-      out.push('        <img class="portrait" src="' + attr(portraitSrc) + '" width="800" height="800" alt="' + attr(hero.portraitAlt || '') + '" decoding="async">');
-      out.push('      </div>');
-      out.push('    </div>');
-    }
-    out.push('    <div class="wrap hero-stack hero-copy">');
-    out.push('      <h1 class="hero-name"><span class="line"><span>' + esc(nameFirst) + '</span>' + (nameRest ? ' <span class="grad">' + esc(nameRest) + '</span>' : '') + '</span></h1>');
-    if (hero.lede) out.push('      <p class="lede">' + esc(hero.lede) + '</p>');
+    out.push('    <div class="wrap hero-grid">');
+    out.push('      <div class="hero-copy">');
+    if (hero.eyebrow) out.push('        <p class="eyebrow"><i aria-hidden="true"></i>' + esc(hero.eyebrow) + '</p>');
+    out.push('        <h1 class="hero-name"><span class="line"><span>' + esc(nameFirst) + '</span>' + (nameRest ? ' <span class="grad">' + esc(nameRest) + '</span>' : '') + '</span></h1>');
+    if (hero.lede) out.push('        <p class="lede">' + esc(hero.lede) + '</p>');
     var buttons = hero.buttons || [];
     if (buttons.length) {
-      out.push('      <div class="hero-cta">');
+      out.push('        <div class="hero-cta">');
       for (i = 0; i < buttons.length; i++) {
         var b = buttons[i] || {};
         if (!b.label || !b.href) continue;
         var cls = 'btn' + (b.primary ? ' btn-primary' : ' btn-ghost');
         var tg = b.external === false ? '' : ' target="_blank" rel="noopener"';
         if (b.href.charAt(0) === '#') tg = '';
-        out.push('        <a class="' + cls + '" href="' + attr(b.href) + '"' + tg + '>' + esc(b.label) + '</a>');
+        out.push('          <a class="' + cls + '" href="' + attr(b.href) + '"' + tg + '>' + esc(b.label) + '</a>');
       }
-      out.push('      </div>');
+      out.push('        </div>');
     }
+    out.push('      </div>');
+    out.push('      <div class="hero-side">');
+    if (hero.portrait) {
+      var portraitSrc = hero.portrait + (hero.portrait.indexOf('?') < 0 ? '?v=2' : '');
+      out.push('        <div class="portrait-frame">');
+      out.push('          <img class="portrait" src="' + attr(portraitSrc) + '" width="800" height="800" alt="' + attr(hero.portraitAlt || '') + '" decoding="async">');
+      out.push('        </div>');
+    }
+    out.push('      </div>');
     out.push('    </div>');
     var facts = c.facts || [];
     if (facts.length) {
