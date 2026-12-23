@@ -490,6 +490,13 @@ a { color: inherit; text-decoration: none; }
   justify-items: end;
 }
 
+.hero-lockup {
+  display: block;
+  width: clamp(190px, 25vw, 400px);
+  height: auto;
+  justify-self: start;
+}
+
 .portrait-frame {
   position: relative;
   border-radius: var(--r-xl);
@@ -1509,6 +1516,7 @@ footer {
     grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
     grid-template-areas:
       "badge badge"
+      "lockup lockup"
       "photo name"
       "lede lede"
       "cta cta";
@@ -1520,6 +1528,7 @@ footer {
   }
   .hero-copy, .hero-side { display: contents; }
   .eyebrow { grid-area: badge; justify-self: start; }
+  .hero-lockup { grid-area: lockup; width: min(70vw, 300px); justify-self: center; margin: 4px 0 8px; }
   .portrait-frame { grid-area: photo; max-width: 100%; margin: 0; align-self: center; aspect-ratio: 1 / 1; }
   .hero-name {
     grid-area: name;

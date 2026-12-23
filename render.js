@@ -274,9 +274,13 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     }
     out.push('      </div>');
     out.push('      <div class="hero-side">');
+    if (hero.lockup) {
+      out.push('        <img class="hero-lockup" src="' + attr(hero.lockup) + '" width="900" height="863" alt="' + attr(hero.lockupAlt || '') + '" decoding="async">');
+    }
     if (hero.portrait) {
+      var portraitSrc = hero.portrait + (hero.portrait.indexOf('?') < 0 ? '?v=2' : '');
       out.push('        <div class="portrait-frame">');
-      out.push('          <img class="portrait" src="' + attr(hero.portrait) + '" width="400" height="400" alt="' + attr(hero.portraitAlt || '') + '" decoding="async">');
+      out.push('          <img class="portrait" src="' + attr(portraitSrc) + '" width="800" height="800" alt="' + attr(hero.portraitAlt || '') + '" decoding="async">');
       out.push('        </div>');
     }
     out.push('      </div>');
