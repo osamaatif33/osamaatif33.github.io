@@ -216,7 +216,7 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('<meta name="twitter:card" content="summary_large_image">');
     out.push('<meta name="twitter:image" content="https://osamaatif33.github.io/img/og.png">');
     out.push('<link rel="stylesheet" href="fonts/fonts.css">');
-    out.push('<link rel="stylesheet" href="styles.css?v=hero2">');
+    out.push('<link rel="stylesheet" href="styles.css?v=hero3">');
     out.push('<noscript><style>.reveal{opacity:1;transform:none}.hero-name .line>span{transform:none}</style></noscript>');
     out.push('</head>');
     out.push('<body>');
@@ -236,8 +236,8 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('<header class="nav" id="nav">');
     out.push('  <div class="nav-inner">');
     out.push('    <a class="brand" href="#top">');
-    out.push('      <img class="brand-logo" src="img/mark.png?v=lion" srcset="img/mark.png?v=lion 1x, img/mark@2x.png?v=lion 2x" alt="" width="34" height="34" decoding="async">');
-    out.push('      <span class="brand-word">' + esc(site.markFirst) + ' <em>' + esc(site.markLast) + '</em></span>');
+    out.push('      <img class="brand-logo" src="img/brand-mark.png?v=1" srcset="img/brand-mark.png?v=1 1x, img/brand-mark@2x.png?v=1 2x" alt="" width="34" height="34" decoding="async">');
+    out.push('      <span class="brand-name">' + esc(String(site.markFirst || 'Osama').toUpperCase()) + '</span>');
     out.push('    </a>');
     out.push('    <nav class="nav-links" aria-label="Sections">');
     out.push('      <a href="#work">Work</a>');
@@ -274,9 +274,6 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     }
     out.push('      </div>');
     out.push('      <div class="hero-side">');
-    if (hero.lockup) {
-      out.push('        <img class="hero-lockup" src="' + attr(hero.lockup) + '" width="900" height="863" alt="' + attr(hero.lockupAlt || '') + '" decoding="async">');
-    }
     if (hero.portrait) {
       var portraitSrc = hero.portrait + (hero.portrait.indexOf('?') < 0 ? '?v=2' : '');
       out.push('        <div class="portrait-frame">');
@@ -454,7 +451,7 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('');
     out.push('<footer>');
     out.push('  <div class="wrap footer-inner">');
-    out.push('    <span class="footer-brand"><img src="img/mark.png?v=lion" alt="" width="26" height="26" loading="eager" decoding="async">' + esc(footer.copyright) + '</span>');
+    out.push('    <span class="footer-brand"><img src="img/brand-mark.png?v=1" alt="" width="26" height="26" loading="eager" decoding="async">' + esc(footer.copyright) + '</span>');
     out.push('    <span class="footer-note">' + esc(footer.note) + '</span>');
     out.push('  </div>');
     out.push('</footer>');

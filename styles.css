@@ -256,8 +256,9 @@ a { color: inherit; text-decoration: none; }
 
 .brand {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 3px;
   flex: 0 0 auto;
 }
 
@@ -269,10 +270,19 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 0 16px var(--lime);
 }
 .brand-logo {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   display: block;
   flex: 0 0 auto;
+}
+.brand-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-indent: .24em;
+  line-height: 1;
+  color: var(--white);
 }
 .footer-brand { display: inline-flex; align-items: center; gap: 10px; }
 .footer-brand img { display: block; }
@@ -488,13 +498,6 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   gap: 22px;
   justify-items: end;
-}
-
-.hero-lockup {
-  display: block;
-  width: clamp(190px, 25vw, 400px);
-  height: auto;
-  justify-self: start;
 }
 
 .portrait-frame {
@@ -1516,7 +1519,6 @@ footer {
     grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
     grid-template-areas:
       "badge badge"
-      "lockup lockup"
       "photo name"
       "lede lede"
       "cta cta";
@@ -1528,7 +1530,6 @@ footer {
   }
   .hero-copy, .hero-side { display: contents; }
   .eyebrow { grid-area: badge; justify-self: start; }
-  .hero-lockup { grid-area: lockup; width: min(70vw, 300px); justify-self: center; margin: 4px 0 8px; }
   .portrait-frame { grid-area: photo; max-width: 100%; margin: 0; align-self: center; aspect-ratio: 1 / 1; }
   .hero-name {
     grid-area: name;
@@ -1576,8 +1577,9 @@ footer {
   .hero-side { grid-template-columns: 1fr; }
   .portrait-frame { max-width: 100%; margin: 0; }
   .hero-name { font-size: clamp(38px, 11.4vw, 52px); }
-  .brand-word { display: none; }
-  .brand-logo { width: 34px; height: 34px; }
+  .brand { gap: 3px; }
+  .brand-logo { width: 29px; height: 29px; }
+  .brand-name { font-size: 9px; letter-spacing: .2em; text-indent: .2em; }
   .hero-cta {
     display: grid;
     grid-template-columns: 1fr 1fr;
