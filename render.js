@@ -207,9 +207,9 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('<meta property="og:description" content="' + attr(site.ogDescription || site.description) + '">');
     out.push('<meta property="og:type" content="website">');
     out.push('<meta name="theme-color" content="#05061a">');
-    out.push('<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">');
-    out.push('<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">');
-    out.push('<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">');
+    out.push('<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=lion">');
+    out.push('<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png?v=lion">');
+    out.push('<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png?v=lion">');
     out.push('<meta property="og:image" content="https://osamaatif33.github.io/img/og.png">');
     out.push('<meta property="og:image:width" content="1200">');
     out.push('<meta property="og:image:height" content="630">');
@@ -236,7 +236,7 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('<header class="nav" id="nav">');
     out.push('  <div class="nav-inner">');
     out.push('    <a class="brand" href="#top">');
-    out.push('      <img class="brand-logo" src="img/mark.png" srcset="img/mark.png 1x, img/mark@2x.png 2x" alt="" width="34" height="34" decoding="async">');
+    out.push('      <img class="brand-logo" src="img/mark.png?v=lion" srcset="img/mark.png?v=lion 1x, img/mark@2x.png?v=lion 2x" alt="" width="34" height="34" decoding="async">');
     out.push('      <span class="brand-word">' + esc(site.markFirst) + ' <em>' + esc(site.markLast) + '</em></span>');
     out.push('    </a>');
     out.push('    <nav class="nav-links" aria-label="Sections">');
@@ -450,7 +450,7 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     out.push('');
     out.push('<footer>');
     out.push('  <div class="wrap footer-inner">');
-    out.push('    <span class="footer-brand"><img src="img/mark.png" alt="" width="26" height="26" loading="eager" decoding="async">' + esc(footer.copyright) + '</span>');
+    out.push('    <span class="footer-brand"><img src="img/mark.png?v=lion" alt="" width="26" height="26" loading="eager" decoding="async">' + esc(footer.copyright) + '</span>');
     out.push('    <span class="footer-note">' + esc(footer.note) + '</span>');
     out.push('  </div>');
     out.push('</footer>');
