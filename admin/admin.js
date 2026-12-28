@@ -278,6 +278,26 @@
     return wrap;
   }
 
+  function selectField(labelText, value, options, onInput, hint) {
+    var wrap = el('label', 'f');
+    wrap.appendChild(el('span', 'f-label', labelText));
+    var sel = document.createElement('select');
+    options.forEach(function (o) {
+      var opt = document.createElement('option');
+      opt.value = o.id;
+      opt.textContent = o.label;
+      if (o.id === value) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', function () {
+      onInput(sel.value);
+      touch();
+    });
+    wrap.appendChild(sel);
+    if (hint) wrap.appendChild(el('span', 'f-hint', hint));
+    return wrap;
+  }
+
   function section(title, open, build) {
     var d = el('details', 'sec');
     if (open) d.open = true;
@@ -637,7 +657,7 @@
         add.addEventListener('click', function () {
           c.projects.items.push({
             title: 'New project', description: '', image: '', imageAlt: '',
-            imageWidth: '', imageHeight: '', tags: [], liveUrl: '', codeUrl: ''
+            imageWidth: '', imageHeight: '', tags: [], liveUrl: '', codeUrl: '', category: 'fullstack'
           });
           draw();
           touch();
@@ -668,6 +688,12 @@
     }));
 
     body.appendChild(field('Description', p.description, function (v) { p.description = v; }, { area: true, rows: 4 }));
+
+    body.appendChild(selectField('Category', p.category || 'fullstack', [
+      { id: 'ai', label: 'AI agents' },
+      { id: 'realtime', label: 'Real-time applications' },
+      { id: 'fullstack', label: 'Full-stack applications' }
+    ], function (v) { p.category = v; }, 'Which filter on the site this project sits under.'));
 
     /* image */
     var imgWrap = el('div', 'img-ctl');
