@@ -319,7 +319,25 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     var plist = projects.items || [];
     var shown = 0;
     for (i = 0; i < plist.length; i++) if ((plist[i] || {}).title) shown++;
-    out.push('        <p class="sec-sub">' + shown + ' projects, each one built end to end and running live. Click a link to open it.</p>');
+    out.push('        <p class="sec-sub">' + shown + ' projects, each one built end to end. Pick a category, then open the live demo.</p>');
+    out.push('      </div>');
+
+    /* category filter */
+    var cats = [
+      { id: 'ai', label: 'AI agents' },
+      { id: 'realtime', label: 'Real-time applications' },
+      { id: 'fullstack', label: 'Full-stack applications' }
+    ];
+    var counts = { all: shown, ai: 0, realtime: 0, fullstack: 0 };
+    for (i = 0; i < plist.length; i++) {
+      var pc = (plist[i] || {}).category || 'fullstack';
+      if (counts[pc] != null) counts[pc]++;
+    }
+    out.push('      <div class="work-filter" id="workFilter" role="tablist" aria-label="Filter projects by category">');
+    out.push('        <button type="button" role="tab" class="chip is-on" aria-selected="true" data-cat="all">All <span class="chip-n">' + counts.all + '</span></button>');
+    for (i = 0; i < cats.length; i++) {
+      out.push('        <button type="button" role="tab" class="chip" aria-selected="false" data-cat="' + cats[i].id + '">' + esc(cats[i].label) + ' <span class="chip-n">' + (counts[cats[i].id] || 0) + '</span></button>');
+    }
     out.push('      </div>');
     out.push('      <div class="work-list">');
     var n = 0;
@@ -328,7 +346,7 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
       if (!p.title) continue;
       n++;
       out.push('');
-      out.push('      <article class="work reveal">');
+      out.push('      <article class="work reveal" data-cat="' + attr(p.category || 'fullstack') + '">');
       out.push(stage(p));
       out.push('        <div class="work-body">');
       out.push('          <span class="work-index">' + pad2(n) + '</span>');
@@ -358,6 +376,36 @@ function assetVersion(src){ try { return src + '?v=' + Math.floor(fs.statSync(no
     }
     out.push('');
     out.push('      </div>');
+    out.push('      <script>');
+    out.push('      (function(){');
+    out.push('        var bar = document.getElementById("workFilter");');
+    out.push('        if (!bar) return;');
+    out.push('        var cards = [].slice.call(document.querySelectorAll("#work .work"));');
+    out.push('        function pad(n){ return n < 10 ? "0" + n : "" + n; }');
+    out.push('        function apply(cat){');
+    out.push('          var n = 0;');
+    out.push('          cards.forEach(function(card){');
+    out.push('            var show = cat === "all" || card.getAttribute("data-cat") === cat;');
+    out.push('            card.hidden = !show;');
+    out.push('            if (show) { n++; var idx = card.querySelector(".work-index"); if (idx) idx.textContent = pad(n); }');
+    out.push('          });');
+    out.push('          [].forEach.call(bar.querySelectorAll("button[data-cat]"), function(b){');
+    out.push('            var on = b.getAttribute("data-cat") === cat;');
+    out.push('            b.classList.toggle("is-on", on);');
+    out.push('            b.setAttribute("aria-selected", on ? "true" : "false");');
+    out.push('          });');
+    out.push('          try { history.replaceState(null, "", cat === "all" ? "#work" : "#work-" + cat); } catch (e) {}');
+    out.push('        }');
+    out.push('        bar.addEventListener("click", function(e){');
+    out.push('          var t = e.target;');
+    out.push('          while (t && t !== bar && !(t.getAttribute && t.getAttribute("data-cat"))) t = t.parentNode;');
+    out.push('          if (!t || t === bar) return;');
+    out.push('          apply(t.getAttribute("data-cat"));');
+    out.push('        });');
+    out.push('        var m = /^#work-(ai|realtime|fullstack)$/.exec(location.hash);');
+    out.push('        if (m) apply(m[1]);');
+    out.push('      })();');
+    out.push('      <\/script>');
     if (projects.note) out.push('      <p class="demo-note">' + esc(projects.note) + '</p>');
     out.push('    </div>');
     out.push('  </section>');
