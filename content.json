@@ -152,6 +152,25 @@
     "note": "Every demo runs on free hosting, so the first visit can take up to a minute to wake. Each one was built end to end, and the live link opens the real thing.",
     "items": [
       {
+        "title": "Egypt Weather Now — Next.js weather dashboard",
+        "description": "A Next.js 14 App Router app in TypeScript with React server components: live weather and air quality for Egyptian cities from Open-Meteo. The home page and every city page are generated on the server at build time, so the HTML arrives with the readings already in it, and the search box is the only client component. Deployed as a static export on Cloudflare Pages.",
+        "image": "img/egypt-weather.jpg",
+        "imageAlt": "Egypt Weather Now home page showing live temperature cards for eight Egyptian cities",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "imagePhone": "img/egypt-weather-phone.jpg",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React Server Components",
+          "Static export",
+          "Cloudflare Pages"
+        ],
+        "liveUrl": "https://egypt-weather-next.pages.dev",
+        "codeUrl": "https://github.com/osamaatif33/egypt-weather-next",
+        "category": "fullstack"
+      },
+      {
         "title": "DocChat — AI document assistant (RAG)",
         "category": "ai",
         "description": "Ask a question about an Arabic or English PDF and get the answer with the file and the page it came from, or an honest refusal when the answer is not in the document. Pages are extracted one by one with repair of Arabic PDF ligature artefacts, chunked at 800 tokens without crossing a page boundary, embedded and retrieved from Pinecone, then answered by an LLM under a grounded prompt that forbids answering outside the retrieved excerpts. An evaluation page scores 30 questions: 93% retrieval hit rate, 90% answer accuracy, 100% refusal accuracy. A local model and an extractive fallback keep the endpoint answering when there is no API key.",
@@ -1135,5 +1154,5 @@
     "copyright": "© 2026 Osama Atef",
     "note": "Built with plain HTML and CSS."
   },
-  "updatedAt": "2026-12-28T11:55:00.000Z"
+  "updatedAt": "2026-12-28T12:40:00.000Z"
 }
