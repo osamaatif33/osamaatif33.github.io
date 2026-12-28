@@ -18,7 +18,7 @@
     "portraitAlt": "Portrait of Osama Atef",
     "eyebrow": "Computer Science graduate · Egypt",
     "name": "Osama Atef",
-    "lede": "I build full-stack web apps with React, Node.js, Express and MongoDB, including real-time features.",
+    "lede": "I build full-stack web apps with React, Node.js and MongoDB, and I put AI inside them: RAG over documents, AI agents that call tools, and WhatsApp and Meta integrations.",
     "buttons": [
       {
         "label": "See projects",
@@ -53,7 +53,7 @@
     },
     {
       "label": "Focus",
-      "value": "React, Node.js, Express, MongoDB"
+      "value": "React, Node.js, AI integration"
     },
     {
       "label": "Languages",
@@ -69,7 +69,8 @@
     "heading": "Computer science, then a lot of building.",
     "paragraphs": [
       "I graduated in Computer Science from the Obour Higher Institute of Management, Computers and Information Systems, then trained as a MERN stack developer: MongoDB, Express, React and Node.js.",
-      "I build full-stack apps end to end. That ranges from a gym platform with a plan generator and admin panel, a restaurant app and an online store with stock-safe checkout, to real-time work like a live chat with WebRTC video calls, a live auction and a TikTok-style streaming app. I have also built a collaborative code editor, a PDF question-answering assistant, a team task board, a home nursing marketplace, an automation that scores sales chats, and two Arabic-first apps, one for a poultry farm's money and one for game top-ups. Most recently a payment integration demo: Stripe Checkout, signed webhooks, refunds and an order state machine.",
+      "I build full-stack apps end to end: a payment integration with Stripe Checkout and signed webhooks, a pharmacy system where stock and money move inside PostgreSQL transactions, a delivery system with four connected apps, a live auction, a collaborative code editor and a TikTok-style streaming app.",
+      "The newer half of the work is AI. I build retrieval-augmented assistants that answer from your own documents and cite the page, with an evaluation page that measures accuracy and refusals instead of claiming them. I build AI agents that call tools: an agent that reads a court decision and schedules the next hearing, and one that runs a freelancer's bids, inbox and proposals from a single dashboard. I connect them to the outside world through the WhatsApp Business Cloud API and the Meta Graph API, ship them in Docker, and build with Next.js.",
       "Outside development I work with IT systems and prompt engineering, and I pick up new tools quickly. I work in Arabic and English."
     ]
   },
@@ -81,12 +82,15 @@
         "title": "Frontend",
         "items": [
           "React",
+          "Next.js",
           "JavaScript (ES6+)",
+          "TypeScript",
           "HTML5",
           "CSS3",
           "React Router",
           "Vite",
-          "Responsive design"
+          "Responsive design",
+          "Arabic RTL interfaces"
         ]
       },
       {
@@ -96,26 +100,48 @@
           "Express",
           "MongoDB",
           "Mongoose",
+          "PostgreSQL",
+          "Prisma",
           "REST APIs",
+          "JWT",
           "WebSockets (Socket.IO)",
           "WebRTC",
-          "JWT"
+          "Zod"
+        ]
+      },
+      {
+        "title": "AI integration",
+        "items": [
+          "LLM APIs (Groq, Gemini)",
+          "RAG pipelines",
+          "Pinecone vector search",
+          "Embeddings",
+          "AI agents",
+          "Tool and function calling",
+          "Prompt engineering",
+          "Retrieval evaluation"
+        ]
+      },
+      {
+        "title": "Integrations",
+        "items": [
+          "WhatsApp Business Cloud API (Meta)",
+          "Meta Graph API",
+          "Stripe Checkout",
+          "Webhooks"
         ]
       },
       {
         "title": "Tools",
         "items": [
+          "Docker",
           "Git",
           "GitHub",
           "npm",
+          "Linux",
+          "Render",
+          "MongoDB Atlas",
           "VS Code"
-        ]
-      },
-      {
-        "title": "Also",
-        "items": [
-          "IT support",
-          "Prompt engineering"
         ]
       }
     ]
@@ -123,8 +149,105 @@
   "projects": {
     "label": "Projects",
     "heading": "Selected work",
-    "note": "The fourteen demos run on free hosting. The first visit can take up to a minute to wake.",
+    "note": "Every demo runs on free hosting, so the first visit can take up to a minute to wake. Each one was built end to end, and the live link opens the real thing.",
     "items": [
+      {
+        "title": "DocChat — AI document assistant (RAG)",
+        "category": "ai",
+        "description": "Ask a question about an Arabic or English PDF and get the answer with the file and the page it came from, or an honest refusal when the answer is not in the document. Pages are extracted one by one with repair of Arabic PDF ligature artefacts, chunked at 800 tokens without crossing a page boundary, embedded and retrieved from Pinecone, then answered by an LLM under a grounded prompt that forbids answering outside the retrieved excerpts. An evaluation page scores 30 questions: 93% retrieval hit rate, 90% answer accuracy, 100% refusal accuracy. A local model and an extractive fallback keep the endpoint answering when there is no API key.",
+        "image": "img/docchat.jpg",
+        "imageAlt": "DocChat answering a question with the source page cited",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "tags": [
+          "React",
+          "Node.js",
+          "MongoDB",
+          "Pinecone",
+          "Groq",
+          "RAG"
+        ],
+        "liveUrl": "https://docchat-kdvt.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/docchat",
+        "imagePhone": "img/docchat-phone.jpg"
+      },
+      {
+        "title": "Mizan — WhatsApp AI agent for law offices",
+        "category": "ai",
+        "description": "An agent for solo lawyers and small offices. The lawyer forwards a voice note or a photo of a court decision; the agent extracts the decision and the next hearing date, drafts the client update for one-tap approval, and queues the fee and hearing reminders. Routine questions are answered from the case file and anything sensitive is escalated to the lawyer. Built on the WhatsApp Business Cloud API (Meta) message flow with Gemini tool calling, an Arabic-first interface and a cost panel that prices every case it runs.",
+        "image": "img/mizan.jpg",
+        "imageAlt": "The Mizan case list with hearing dates and fee status",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "tags": [
+          "Node.js",
+          "React",
+          "MongoDB",
+          "Gemini",
+          "Tool calling",
+          "WhatsApp Cloud API"
+        ],
+        "liveUrl": "https://mizan-ai-3kxr.onrender.com",
+        "liveLabel": "Live demo (demo@mizan.app / demo1234)",
+        "codeLabel": "Code (private)",
+        "imagePhone": "img/mizan-phone.jpg"
+      },
+      {
+        "title": "FreelancePilot — one dashboard for every freelance platform",
+        "category": "ai",
+        "description": "Every bid he has on Mostaql, Nafezly, Freelancer.com and Kafiil in one place: status per platform, accepted, rejected and pending, and a single inbox for all messages with AI-drafted replies that he approves before anything is sent. It suggests matching projects with a ready proposal, prices work from a knowledge base of his services and past projects, and turns new GitHub repos into portfolio entries. Installable on the phone with notifications for new bids.",
+        "image": "img/freelancepilot.jpg",
+        "imageAlt": "The FreelancePilot bid board across four platforms",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "tags": [
+          "Node.js",
+          "React",
+          "MongoDB",
+          "Gemini",
+          "AI replies",
+          "PWA"
+        ],
+        "liveUrl": "https://freelancer-agent-ewtt.onrender.com",
+        "liveLabel": "Live demo (passcode protected)"
+      },
+      {
+        "title": "Decor AI — room design from a photo",
+        "category": "ai",
+        "description": "Upload a photo of an empty room and get furnishing options with advice on what to put where and which colours go together; or restyle the walls of a furnished room while keeping the same room and the same camera angle. The demo shows real pre-made designs end to end; live generation from a user's own photo is the next step and needs a paid model key.",
+        "image": "img/decor-ai.jpg",
+        "imageAlt": "Decor AI showing a furnished room design next to the empty room",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "tags": [
+          "React",
+          "Node.js",
+          "Gemini",
+          "Image generation",
+          "Arabic RTL"
+        ],
+        "liveUrl": "https://decor-ai.pages.dev"
+      },
+      {
+        "title": "PharmOS — pharmacy management system",
+        "category": "fullstack",
+        "description": "A pharmacy system with point of sale, batch and expiry inventory, prescriptions, a controlled-drug register, purchasing, reports and multiple branches, in Arabic RTL and English. Stock and money move inside PostgreSQL transactions: a sale allocates batches first-expiry-first-out and writes every stock movement in the same commit, so a failed sale cannot leave stock or cash wrong. Four roles are checked on the server, every change is audited, and it ships as an installable PWA with an offline sales queue, a multi-stage Dockerfile and 33 automated tests.",
+        "image": "img/pharmos.jpg",
+        "imageAlt": "The PharmOS point of sale with the inventory panel",
+        "imageWidth": "1440",
+        "imageHeight": "900",
+        "tags": [
+          "React",
+          "TypeScript",
+          "Node.js",
+          "PostgreSQL",
+          "Prisma",
+          "Docker"
+        ],
+        "liveUrl": "https://pharmos-ho9i.onrender.com",
+        "codeUrl": "https://github.com/osamaatif33/pharmos",
+        "imagePhone": "img/pharmos-phone.jpg"
+      },
       {
         "title": "Wasel — delivery system with four apps",
         "description": "A delivery system for food, pharmacy and supermarket orders, built as four connected apps on one backend: a customer app that orders and follows the courier on a live map, a store panel that accepts and prepares orders, a courier app with job offers and route tracking, and an admin dashboard with commissions, revenue charts and store settlements. Orders move between all four panels in real time over Socket.IO, with one-click demo logins for each role.",
@@ -143,7 +266,8 @@
         "liveUrl": "https://wasel-delivery.onrender.com",
         "codeUrl": "https://github.com/osamaatif33/wasel-delivery",
         "imageTablet": "img/wasel-tablet.jpg",
-        "imagePhone": "img/wasel-phone.jpg"
+        "imagePhone": "img/wasel-phone.jpg",
+        "category": "realtime"
       },
       {
         "title": "Karim Ezz — brand identity portfolio",
@@ -168,7 +292,8 @@
         "imagePhone": "img/km-phone.jpg",
         "imagePhoneAlt": "Selected clients and partners on the mobile layout",
         "imagePhoneWidth": "390",
-        "imagePhoneHeight": "844"
+        "imagePhoneHeight": "844",
+        "category": "fullstack"
       },
       {
         "title": "نمو (Numu) — nursery management platform",
@@ -192,7 +317,8 @@
         "imagePhone": "img/numu-phone.jpg",
         "imagePhoneAlt": "The public nursery page on a phone, with the nursery story, opening hours and price and the register and message buttons",
         "imagePhoneWidth": "390",
-        "imagePhoneHeight": "844"
+        "imagePhoneHeight": "844",
+        "category": "fullstack"
       },
       {
         "title": "CodeSync",
@@ -267,7 +393,8 @@
             ]
           ],
           "cta": "Run"
-        }
+        },
+        "category": "realtime"
       },
       {
         "title": "DocuMind",
@@ -318,7 +445,8 @@
             ]
           ],
           "placeholder": "Ask the document"
-        }
+        },
+        "category": "ai"
       },
       {
         "title": "LiveWave",
@@ -368,7 +496,8 @@
             ]
           ],
           "placeholder": "Say something"
-        }
+        },
+        "category": "realtime"
       },
       {
         "title": "PayFlow — payment gateway integration",
@@ -413,7 +542,8 @@
           "total": "$79.00",
           "cta": "Pay $79.00",
           "badge": "SECURE"
-        }
+        },
+        "category": "fullstack"
       },
       {
         "title": "PulseChat",
@@ -466,7 +596,8 @@
             ]
           ],
           "placeholder": "Message the room"
-        }
+        },
+        "category": "realtime"
       },
       {
         "title": "BidWave",
@@ -519,7 +650,8 @@
               "$38"
             ]
           ]
-        }
+        },
+        "category": "realtime"
       },
       {
         "title": "NurseLink",
@@ -568,7 +700,8 @@
               "weekly"
             ]
           ]
-        }
+        },
+        "category": "fullstack"
       },
       {
         "title": "TeamFlow",
@@ -629,7 +762,8 @@
               4
             ]
           ]
-        }
+        },
+        "category": "fullstack"
       },
       {
         "title": "SalesQA",
@@ -689,7 +823,8 @@
               5
             ]
           ]
-        }
+        },
+        "category": "fullstack"
       },
       {
         "title": "AgriCore — Farm Management System",
@@ -750,7 +885,8 @@
               3
             ]
           ]
-        }
+        },
+        "category": "fullstack"
       },
       {
         "title": "OS Store",
@@ -802,7 +938,8 @@
               "$12"
             ]
           ]
-        }
+        },
+        "category": "fullstack"
       },
       {
         "title": "شحنة (Game Top-Up Store)",
@@ -854,7 +991,8 @@
               "80 EGP"
             ]
           ]
-        }
+        },
+        "category": "fullstack"
       },
       {
         "title": "Nile & Ember Restaurant",
@@ -903,7 +1041,8 @@
               "19:30"
             ]
           ]
-        }
+        },
+        "category": "fullstack"
       },
       {
         "title": "FitPower",
@@ -952,7 +1091,8 @@
               "12 weeks"
             ]
           ]
-        }
+        },
+        "category": "fullstack"
       }
     ]
   },
@@ -995,5 +1135,5 @@
     "copyright": "© 2026 Osama Atef",
     "note": "Built with plain HTML and CSS."
   },
-  "updatedAt": "2026-12-15T03:33:56.333Z"
+  "updatedAt": "2026-12-28T11:55:00.000Z"
 }
