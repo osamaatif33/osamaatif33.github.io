@@ -104,7 +104,8 @@
           "Prisma",
           "REST APIs",
           "JWT",
-          "WebSockets (Socket.IO)",
+          "Socket.IO",
+          "WebSockets",
           "WebRTC",
           "Zod"
         ]
@@ -112,7 +113,8 @@
       {
         "title": "AI integration",
         "items": [
-          "LLM APIs (Groq, Gemini)",
+          "Groq",
+          "Gemini",
           "RAG pipelines",
           "Pinecone vector search",
           "Embeddings",
@@ -125,7 +127,7 @@
       {
         "title": "Integrations",
         "items": [
-          "WhatsApp Business Cloud API (Meta)",
+          "WhatsApp Cloud API",
           "Meta Graph API",
           "Stripe Checkout",
           "Webhooks"
